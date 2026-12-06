@@ -23,7 +23,7 @@ must be accurate and short.
 
 ---
 
-## - [ ] P6-02 Bedside examination including positional tests
+## - [x] P6-02 Bedside examination including positional tests
 
 Spontaneous and gaze-evoked nystagmus, head impulse, test of skew, the three
 HINTS findings displayed without a verdict, head-shaking, Dix-Hallpike right

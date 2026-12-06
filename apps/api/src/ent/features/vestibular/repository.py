@@ -8,6 +8,7 @@ from ent.core.repository.base import BaseRepository
 from ent.core.repository.pagination import Page, normalize_pagination
 from ent.core.schemas.base import PaginationParams
 from ent.features.vestibular.models import (
+    PositionalTest,
     VestibularAssessment,
     VestibularRequestIdempotency,
 )
@@ -62,3 +63,15 @@ class VestibularIdempotencyRepository(BaseRepository[VestibularRequestIdempotenc
             ),
         )
         return result.scalar_one_or_none()
+
+
+class PositionalTestRepository(BaseRepository[PositionalTest]):
+    model = PositionalTest
+
+    async def list_for_assessment(self, assessment_id: int) -> list[PositionalTest]:
+        result = await self.session.execute(
+            self._base_query()
+            .where(PositionalTest.vestibular_assessment_id == assessment_id)
+            .order_by(PositionalTest.test, PositionalTest.side_tested),
+        )
+        return list(result.scalars().all())

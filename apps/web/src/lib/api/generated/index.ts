@@ -330,6 +330,7 @@ export type QuestionnaireAnswerRead = Schemas["QuestionnaireAnswerRead"];
 export type VestibularAssessmentRead = Schemas["VestibularAssessmentRead"];
 export type VestibularAssessmentCreate = Schemas["VestibularAssessmentCreate"];
 export type VestibularAssessmentUpdate = Schemas["VestibularAssessmentUpdate"];
+export type VestibularExamUpdate = Schemas["VestibularExamUpdate"];
 export type PageSchemaVestibularAssessmentRead =
   Schemas["PageSchema_VestibularAssessmentRead_"];
 export type VertigoSummaryRead = Schemas["VertigoSummaryRead"];

@@ -109,6 +109,28 @@
   "summary": {
     "title": "Pre-exam summary"
   },
+  "exam": {
+    "title": "Bedside examination",
+    "hintsTitle": "HINTS findings",
+    "save": "Save examination",
+    "fields": {
+      "spontaneous": "Spontaneous nystagmus",
+      "direction": "Direction",
+      "hitRight": "Head impulse, right",
+      "hitLeft": "Head impulse, left",
+      "skew": "Test of skew",
+      "headShaking": "Head-shaking nystagmus",
+      "neck": "Dix-Hallpike neck contraindication"
+    }
+  },
+  "positional": {
+    "title": "Positional tests",
+    "latency": "Latency (s)",
+    "duration": "Duration (s)",
+    "nystagmus": "Nystagmus present",
+    "fatigable": "Fatigable",
+    "reversal": "Reversal on sitting"
+  },
   "title": "Vertigo history",
   "validation": {
     "required": "Complete the required fields before saving."

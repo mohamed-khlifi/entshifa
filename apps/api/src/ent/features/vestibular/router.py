@@ -12,6 +12,7 @@ from ent.features.vestibular.dependencies import (
     get_content_locale,
     get_vestibular_service,
 )
+from ent.features.vestibular.schemas.exam import VestibularExamUpdate
 from ent.features.vestibular.schemas.requests import (
     VestibularAssessmentCreate,
     VestibularAssessmentUpdate,
@@ -105,6 +106,25 @@ async def update_vestibular_assessment(
     content_locale: str = Depends(get_content_locale),
 ) -> VestibularAssessmentRead:
     return await service.update_assessment(
+        user=user,
+        public_id=assessment_id,
+        body=body,
+        content_locale=content_locale,
+    )
+
+
+@router.patch(
+    "/api/v1/vestibular-assessments/{assessment_id}/exam",
+    response_model=VestibularAssessmentRead,
+)
+async def update_vestibular_exam(
+    assessment_id: str,
+    body: VestibularExamUpdate,
+    user: CurrentUser = Depends(require(Permission.ENCOUNTER_WRITE)),
+    service: VestibularService = Depends(get_vestibular_service),
+    content_locale: str = Depends(get_content_locale),
+) -> VestibularAssessmentRead:
+    return await service.update_exam(
         user=user,
         public_id=assessment_id,
         body=body,

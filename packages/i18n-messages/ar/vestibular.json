@@ -107,7 +107,29 @@
     "saved": "History saved."
   },
   "summary": {
-    "title": "Pre-exam summary"
+    "title": "ملخص قبل الفحص"
+  },
+  "exam": {
+    "title": "الفحص بجانب السرير",
+    "hintsTitle": "موجودات HINTS",
+    "save": "حفظ الفحص",
+    "fields": {
+      "spontaneous": "رأرأة عفوية",
+      "direction": "الاتجاه",
+      "hitRight": "دفع الرأس، أيمن",
+      "hitLeft": "دفع الرأس، أيسر",
+      "skew": "اختبار الانحراف",
+      "headShaking": "رأرأة هز الرأس",
+      "neck": "مانع عنقي لاختبار Dix-Hallpike"
+    }
+  },
+  "positional": {
+    "title": "الاختبارات الوضعية",
+    "latency": "الكمون (ث)",
+    "duration": "المدة (ث)",
+    "nystagmus": "رأرأة موجودة",
+    "fatigable": "قابلة للتعب",
+    "reversal": "انعكاس عند الجلوس"
   },
   "title": "Vertigo history",
   "validation": {

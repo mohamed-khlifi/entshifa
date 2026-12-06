@@ -780,6 +780,12 @@ export const testIds = {
     cardiovascularSection: testId("vestibular", "cardiovascular-section"),
     firstEpisodeOnset: testId("vestibular", "first-episode-onset"),
     currentEpisodeOnset: testId("vestibular", "current-episode-onset"),
+    exam: testId("vestibular", "exam"),
+    hints: testId("vestibular", "hints"),
+    saveExam: testId("vestibular", "save-exam"),
+    hitRight: testId("vestibular", "hit-right"),
+    skew: testId("vestibular", "skew"),
+    positional: testId("vestibular", "positional"),
   },
 } as const;
 

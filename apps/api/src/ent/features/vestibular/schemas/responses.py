@@ -29,6 +29,37 @@ class DhiSummaryRead(CamelModel):
     completed_at: datetime
 
 
+class GazeNystagmusRead(CamelModel):
+    direction: str
+    present: bool
+
+
+class OrthostaticBpRead(CamelModel):
+    systolic_supine_mmhg: int | None = None
+    diastolic_supine_mmhg: int | None = None
+    systolic_standing_mmhg: int | None = None
+    diastolic_standing_mmhg: int | None = None
+
+
+class PositionalTestRead(CamelModel):
+    public_id: str
+    test: str
+    side_tested: str
+    nystagmus_present: bool
+    direction: str | None
+    latency_s: int | None
+    duration_s: int | None
+    fatigable: bool | None
+    reversal_on_sitting: bool | None
+    symptoms: str | None
+
+
+class HintsDisplayRead(CamelModel):
+    text: str
+    locale: str
+    engine_version: str
+
+
 class VestibularAssessmentRead(CamelModel):
     public_id: str
     patient_id: str
@@ -48,6 +79,28 @@ class VestibularAssessmentRead(CamelModel):
     cardiovascular_history: list[str]
     dhi: DhiSummaryRead | None
     summary: VertigoSummaryRead
+    hints: HintsDisplayRead
+    spontaneous_nystagmus_present: str | None
+    spontaneous_nystagmus_direction: str | None
+    spontaneous_beating_direction: str | None
+    fixation_removed: str | None
+    nystagmus_degree: str | None
+    gaze_nystagmus: list[GazeNystagmusRead]
+    hit_right: str | None
+    hit_left: str | None
+    skew: str | None
+    head_shaking: str | None
+    romberg_eyes_open: str | None
+    romberg_eyes_closed: str | None
+    romberg_sharpened: str | None
+    gait_tandem: str | None
+    fukuda: str | None
+    unterberger: str | None
+    cerebellar_signs: list[str]
+    dix_hallpike_neck_contraindication: bool | None
+    fistula_test: str | None
+    orthostatic_bp: OrthostaticBpRead | None
+    positional_tests: list[PositionalTestRead]
     version: int
     created_at: datetime
     updated_at: datetime

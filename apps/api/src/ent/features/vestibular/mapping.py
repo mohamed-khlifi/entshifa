@@ -8,12 +8,18 @@ from typing import Any
 from ent.core.repository.pagination import Page
 from ent.core.schemas.base import PageMeta, PageSchema, PaginationParams
 from ent.core.schemas.common import Laterality
+from ent.engines.vestibular.hints import VERSION as HINTS_VERSION
+from ent.engines.vestibular.hints import HintsDisplayInput
 from ent.engines.vestibular.summary import VERSION as SUMMARY_VERSION
 from ent.engines.vestibular.types import VertigoHistorySummaryInput
 from ent.features.questionnaires.models import QuestionnaireResponse
-from ent.features.vestibular.models import VestibularAssessment
+from ent.features.vestibular.models import PositionalTest, VestibularAssessment
 from ent.features.vestibular.schemas.responses import (
     DhiSummaryRead,
+    GazeNystagmusRead,
+    HintsDisplayRead,
+    OrthostaticBpRead,
+    PositionalTestRead,
     SummaryFlagRead,
     VertigoSummaryRead,
     VestibularAssessmentRead,
@@ -99,6 +105,8 @@ def to_assessment_read(
     performed_by_public_id: str,
     summary: VertigoSummaryRead,
     dhi: DhiSummaryRead | None,
+    hints: HintsDisplayRead,
+    positional_tests: list[PositionalTestRead],
 ) -> VestibularAssessmentRead:
     return VestibularAssessmentRead(
         public_id=row.public_id,
@@ -119,6 +127,28 @@ def to_assessment_read(
         cardiovascular_history=[str(code) for code in row.cardiovascular_history],
         dhi=dhi,
         summary=summary,
+        hints=hints,
+        spontaneous_nystagmus_present=row.spontaneous_nystagmus_present,
+        spontaneous_nystagmus_direction=row.spontaneous_nystagmus_direction,
+        spontaneous_beating_direction=row.spontaneous_beating_direction,
+        fixation_removed=row.fixation_removed,
+        nystagmus_degree=row.nystagmus_degree,
+        gaze_nystagmus=_gaze(row.gaze_nystagmus),
+        hit_right=row.hit_right,
+        hit_left=row.hit_left,
+        skew=row.skew,
+        head_shaking=row.head_shaking,
+        romberg_eyes_open=row.romberg_eyes_open,
+        romberg_eyes_closed=row.romberg_eyes_closed,
+        romberg_sharpened=row.romberg_sharpened,
+        gait_tandem=row.gait_tandem,
+        fukuda=row.fukuda,
+        unterberger=row.unterberger,
+        cerebellar_signs=[str(code) for code in (row.cerebellar_signs or [])],
+        dix_hallpike_neck_contraindication=row.dix_hallpike_neck_contraindication,
+        fistula_test=row.fistula_test,
+        orthostatic_bp=_orthostatic(row.orthostatic_bp),
+        positional_tests=positional_tests,
         version=row.version,
         created_at=row.created_at,
         updated_at=row.updated_at,
@@ -152,3 +182,69 @@ def to_page(
             next_cursor=None,
         ),
     )
+
+
+def hints_input_from_row(row: VestibularAssessment) -> HintsDisplayInput:
+    gaze = row.gaze_nystagmus or []
+    return HintsDisplayInput(
+        hit_right=row.hit_right,
+        hit_left=row.hit_left,
+        skew=row.skew,
+        spontaneous_present=row.spontaneous_nystagmus_present,
+        spontaneous_direction=row.spontaneous_nystagmus_direction,
+        gaze_recorded=bool(gaze),
+    )
+
+
+def hints_read(result: Any, *, locale: str) -> HintsDisplayRead:
+    return HintsDisplayRead(
+        text=result.value,
+        locale=locale,
+        engine_version=HINTS_VERSION,
+    )
+
+
+def positional_read(row: PositionalTest) -> PositionalTestRead:
+    return PositionalTestRead(
+        public_id=row.public_id,
+        test=row.test,
+        side_tested=row.side_tested,
+        nystagmus_present=row.nystagmus_present,
+        direction=row.direction,
+        latency_s=row.latency_s,
+        duration_s=row.duration_s,
+        fatigable=row.fatigable,
+        reversal_on_sitting=row.reversal_on_sitting,
+        symptoms=row.symptoms,
+    )
+
+
+def _gaze(payload: list[Any] | None) -> list[GazeNystagmusRead]:
+    result: list[GazeNystagmusRead] = []
+    for entry in payload or []:
+        if not isinstance(entry, dict):
+            continue
+        result.append(
+            GazeNystagmusRead(
+                direction=str(entry.get("direction", "")),
+                present=bool(entry.get("present")),
+            ),
+        )
+    return result
+
+
+def _orthostatic(payload: dict[str, Any] | None) -> OrthostaticBpRead | None:
+    if not payload:
+        return None
+    return OrthostaticBpRead(
+        systolic_supine_mmhg=_optional_int(payload.get("systolic_supine_mmhg")),
+        diastolic_supine_mmhg=_optional_int(payload.get("diastolic_supine_mmhg")),
+        systolic_standing_mmhg=_optional_int(payload.get("systolic_standing_mmhg")),
+        diastolic_standing_mmhg=_optional_int(payload.get("diastolic_standing_mmhg")),
+    )
+
+
+def _optional_int(value: object) -> int | None:
+    if value is None:
+        return None
+    return int(str(value))

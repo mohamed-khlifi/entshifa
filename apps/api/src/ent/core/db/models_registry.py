@@ -99,6 +99,7 @@ from ent.features.users.models import (
     UserSession,
 )
 from ent.features.vestibular.models import (
+    PositionalTest,
     VestibularAssessment,
     VestibularRequestIdempotency,
 )
@@ -194,4 +195,5 @@ __all__ = [
     "ValueSetMember",
     "VestibularAssessment",
     "VestibularRequestIdempotency",
+    "PositionalTest",
 ]

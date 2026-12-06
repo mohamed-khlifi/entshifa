@@ -4,6 +4,7 @@ import type {
   VestibularAssessmentCreate,
   VestibularAssessmentRead,
   VestibularAssessmentUpdate,
+  VestibularExamUpdate,
 } from "@/lib/api/generated";
 
 export async function fetchVestibularAssessments(
@@ -42,6 +43,19 @@ export async function createVestibularAssessment(
   });
 }
 
+export async function updateVestibularExam(
+  assessmentId: string,
+  body: VestibularExamUpdate,
+): Promise<VestibularAssessmentRead> {
+  return apiFetch<VestibularAssessmentRead>(
+    `/api/v1/vestibular-assessments/${encodeURIComponent(assessmentId)}/exam`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    },
+  );
+}
 export async function updateVestibularAssessment(
   assessmentId: string,
   body: VestibularAssessmentUpdate,

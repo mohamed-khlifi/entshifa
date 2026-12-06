@@ -71,3 +71,27 @@ CARDIOVASCULAR_FLAGS = (
 DHI_INSTRUMENT_CODE = "dhi"
 
 CONTENT_LOCALES = ("en", "fr", "ar")
+
+PRESENT_ABSENT = ("present", "absent")
+NYSTAGMUS_DIRECTIONS = ("horizontal", "vertical", "torsional", "mixed")
+BEATING_DIRECTIONS = ("left", "right", "up", "down")
+FIXATION_REMOVED = ("none", "frenzel", "video")
+NYSTAGMUS_DEGREES = ("first", "second", "third")
+GAZE_DIRECTIONS = ("left", "right", "up", "down")
+HEAD_IMPULSE = ("no_saccade", "overt", "covert")
+SKEW = ("absent", "present")
+HEAD_SHAKING = ("absent", "horizontal", "vertical")
+ROMBERG = ("normal", "sway", "fall")
+TANDEM_GAIT = ("normal", "impaired")
+STEPPING = ("normal", "rotates_right", "rotates_left")
+CEREBELLAR_SIGNS = ("finger_nose", "heel_shin", "dysdiadochokinesia")
+FISTULA = ("absent", "present")
+POSITIONAL_TESTS = ("dix_hallpike", "roll", "side_lying")
+POSITIONAL_SIDES = ("right", "left")
+POSITIONAL_DIRECTIONS = (
+    "upbeating_torsional",
+    "downbeating",
+    "horizontal_geotropic",
+    "horizontal_apogeotropic",
+)
+POSITIONAL_SYMPTOMS = ("none", "vertigo", "nausea")

@@ -3313,6 +3313,23 @@ export interface paths {
         patch: operations["update_vestibular_assessment_api_v1_vestibular_assessments__assessment_id__patch"];
         trace?: never;
     };
+    "/api/v1/vestibular-assessments/{assessment_id}/exam": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Vestibular Exam */
+        patch: operations["update_vestibular_exam_api_v1_vestibular_assessments__assessment_id__exam_patch"];
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -5697,6 +5714,20 @@ export interface components {
             /** Version */
             version: number;
         };
+        /** GazeNystagmusRead */
+        GazeNystagmusRead: {
+            /** Direction */
+            direction: string;
+            /** Present */
+            present: boolean;
+        };
+        /** GazeNystagmusWrite */
+        GazeNystagmusWrite: {
+            /** Direction */
+            direction: string;
+            /** Present */
+            present: boolean;
+        };
         /** GrbasRead */
         GrbasRead: {
             /** Asthenia */
@@ -5895,6 +5926,15 @@ export interface components {
             version: number;
             /** Warrantyend */
             warrantyEnd?: string | null;
+        };
+        /** HintsDisplayRead */
+        HintsDisplayRead: {
+            /** Engineversion */
+            engineVersion: string;
+            /** Locale */
+            locale: string;
+            /** Text */
+            text: string;
         };
         /** HistoryFieldConfig */
         HistoryFieldConfig: {
@@ -7245,6 +7285,28 @@ export interface components {
             /** Version */
             version: number;
         };
+        /** OrthostaticBpRead */
+        OrthostaticBpRead: {
+            /** Diastolicstandingmmhg */
+            diastolicStandingMmhg?: number | null;
+            /** Diastolicsupinemmhg */
+            diastolicSupineMmhg?: number | null;
+            /** Systolicstandingmmhg */
+            systolicStandingMmhg?: number | null;
+            /** Systolicsupinemmhg */
+            systolicSupineMmhg?: number | null;
+        };
+        /** OrthostaticBpWrite */
+        OrthostaticBpWrite: {
+            /** Diastolicstandingmmhg */
+            diastolicStandingMmhg?: number | null;
+            /** Diastolicsupinemmhg */
+            diastolicSupineMmhg?: number | null;
+            /** Systolicstandingmmhg */
+            systolicStandingMmhg?: number | null;
+            /** Systolicsupinemmhg */
+            systolicSupineMmhg?: number | null;
+        };
         /** OtologyCreate */
         OtologyCreate: {
             /**
@@ -8546,6 +8608,50 @@ export interface components {
              * @enum {string}
              */
             type: "string" | "integer" | "date" | "code" | "code_list" | "text_list";
+        };
+        /** PositionalTestRead */
+        PositionalTestRead: {
+            /** Direction */
+            direction: string | null;
+            /** Durations */
+            durationS: number | null;
+            /** Fatigable */
+            fatigable: boolean | null;
+            /** Latencys */
+            latencyS: number | null;
+            /** Nystagmuspresent */
+            nystagmusPresent: boolean;
+            /** Publicid */
+            publicId: string;
+            /** Reversalonsitting */
+            reversalOnSitting: boolean | null;
+            /** Sidetested */
+            sideTested: string;
+            /** Symptoms */
+            symptoms: string | null;
+            /** Test */
+            test: string;
+        };
+        /** PositionalTestWrite */
+        PositionalTestWrite: {
+            /** Direction */
+            direction?: string | null;
+            /** Durations */
+            durationS?: number | null;
+            /** Fatigable */
+            fatigable?: boolean | null;
+            /** Latencys */
+            latencyS?: number | null;
+            /** Nystagmuspresent */
+            nystagmusPresent: boolean;
+            /** Reversalonsitting */
+            reversalOnSitting?: boolean | null;
+            /** Sidetested */
+            sideTested: string;
+            /** Symptoms */
+            symptoms?: string | null;
+            /** Test */
+            test: string;
         };
         /** PrescriptionCreate */
         PrescriptionCreate: {
@@ -10367,6 +10473,8 @@ export interface components {
             auditorySymptoms: components["schemas"]["AuditorySymptomWrite"][];
             /** Cardiovascularhistory */
             cardiovascularHistory: string[];
+            /** Cerebellarsigns */
+            cerebellarSigns: string[];
             /** Character */
             character: string;
             /**
@@ -10377,16 +10485,38 @@ export interface components {
             /** Currentepisodeonsetdate */
             currentEpisodeOnsetDate: string | null;
             dhi: components["schemas"]["DhiSummaryRead"] | null;
+            /** Dixhallpikeneckcontraindication */
+            dixHallpikeNeckContraindication: boolean | null;
             /** Encounterid */
             encounterId: string | null;
             /** Episodeduration */
             episodeDuration: string;
             /** Firstepisodeonsetdate */
             firstEpisodeOnsetDate: string | null;
+            /** Fistulatest */
+            fistulaTest: string | null;
+            /** Fixationremoved */
+            fixationRemoved: string | null;
+            /** Fukuda */
+            fukuda: string | null;
+            /** Gaittandem */
+            gaitTandem: string | null;
+            /** Gazenystagmus */
+            gazeNystagmus: components["schemas"]["GazeNystagmusRead"][];
+            /** Headshaking */
+            headShaking: string | null;
+            hints: components["schemas"]["HintsDisplayRead"];
+            /** Hitleft */
+            hitLeft: string | null;
+            /** Hitright */
+            hitRight: string | null;
             /** Migrainefeatures */
             migraineFeatures: string[];
             /** Neurosymptoms */
             neuroSymptoms: string[];
+            /** Nystagmusdegree */
+            nystagmusDegree: string | null;
+            orthostaticBp: components["schemas"]["OrthostaticBpRead"] | null;
             /** Patientid */
             patientId: string;
             /**
@@ -10396,13 +10526,31 @@ export interface components {
             performedAt: string;
             /** Performedbyid */
             performedById: string;
+            /** Positionaltests */
+            positionalTests: components["schemas"]["PositionalTestRead"][];
             /** Publicid */
             publicId: string;
+            /** Rombergeyesclosed */
+            rombergEyesClosed: string | null;
+            /** Rombergeyesopen */
+            rombergEyesOpen: string | null;
+            /** Rombergsharpened */
+            rombergSharpened: string | null;
+            /** Skew */
+            skew: string | null;
+            /** Spontaneousbeatingdirection */
+            spontaneousBeatingDirection: string | null;
+            /** Spontaneousnystagmusdirection */
+            spontaneousNystagmusDirection: string | null;
+            /** Spontaneousnystagmuspresent */
+            spontaneousNystagmusPresent: string | null;
             summary: components["schemas"]["VertigoSummaryRead"];
             /** Timingpattern */
             timingPattern: string;
             /** Triggers */
             triggers: string[];
+            /** Unterberger */
+            unterberger: string | null;
             /**
              * Updatedat
              * Format: date-time
@@ -10439,6 +10587,52 @@ export interface components {
             timingPattern: string;
             /** Triggers */
             triggers: string[];
+            /** Version */
+            version: number;
+        };
+        /** VestibularExamUpdate */
+        VestibularExamUpdate: {
+            /** Cerebellarsigns */
+            cerebellarSigns?: string[];
+            /** Dixhallpikeneckcontraindication */
+            dixHallpikeNeckContraindication?: boolean | null;
+            /** Fistulatest */
+            fistulaTest?: string | null;
+            /** Fixationremoved */
+            fixationRemoved?: string | null;
+            /** Fukuda */
+            fukuda?: string | null;
+            /** Gaittandem */
+            gaitTandem?: string | null;
+            /** Gazenystagmus */
+            gazeNystagmus?: components["schemas"]["GazeNystagmusWrite"][];
+            /** Headshaking */
+            headShaking?: string | null;
+            /** Hitleft */
+            hitLeft?: string | null;
+            /** Hitright */
+            hitRight?: string | null;
+            /** Nystagmusdegree */
+            nystagmusDegree?: string | null;
+            orthostaticBp?: components["schemas"]["OrthostaticBpWrite"] | null;
+            /** Positionaltests */
+            positionalTests?: components["schemas"]["PositionalTestWrite"][];
+            /** Rombergeyesclosed */
+            rombergEyesClosed?: string | null;
+            /** Rombergeyesopen */
+            rombergEyesOpen?: string | null;
+            /** Rombergsharpened */
+            rombergSharpened?: string | null;
+            /** Skew */
+            skew?: string | null;
+            /** Spontaneousbeatingdirection */
+            spontaneousBeatingDirection?: string | null;
+            /** Spontaneousnystagmusdirection */
+            spontaneousNystagmusDirection?: string | null;
+            /** Spontaneousnystagmuspresent */
+            spontaneousNystagmusPresent?: string | null;
+            /** Unterberger */
+            unterberger?: string | null;
             /** Version */
             version: number;
         };
@@ -19382,6 +19576,44 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["VestibularAssessmentUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VestibularAssessmentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_vestibular_exam_api_v1_vestibular_assessments__assessment_id__exam_patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Clinic-Id"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                assessment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VestibularExamUpdate"];
             };
         };
         responses: {

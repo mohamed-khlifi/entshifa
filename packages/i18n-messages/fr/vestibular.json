@@ -107,7 +107,29 @@
     "saved": "History saved."
   },
   "summary": {
-    "title": "Pre-exam summary"
+    "title": "Résumé avant examen"
+  },
+  "exam": {
+    "title": "Examen au lit",
+    "hintsTitle": "Constats HINTS",
+    "save": "Enregistrer l'examen",
+    "fields": {
+      "spontaneous": "Nystagmus spontané",
+      "direction": "Direction",
+      "hitRight": "Impulsion céphalique, droite",
+      "hitLeft": "Impulsion céphalique, gauche",
+      "skew": "Test de skew",
+      "headShaking": "Nystagmus après secouement",
+      "neck": "Contre-indication cervicale au Dix-Hallpike"
+    }
+  },
+  "positional": {
+    "title": "Tests positionnels",
+    "latency": "Latence (s)",
+    "duration": "Durée (s)",
+    "nystagmus": "Nystagmus présent",
+    "fatigable": "Fatigable",
+    "reversal": "Inversion au redressement"
   },
   "title": "Vertigo history",
   "validation": {

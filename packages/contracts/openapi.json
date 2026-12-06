@@ -7989,6 +7989,42 @@
         "title": "FormularyEntryUpdate",
         "type": "object"
       },
+      "GazeNystagmusRead": {
+        "properties": {
+          "direction": {
+            "title": "Direction",
+            "type": "string"
+          },
+          "present": {
+            "title": "Present",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "direction",
+          "present"
+        ],
+        "title": "GazeNystagmusRead",
+        "type": "object"
+      },
+      "GazeNystagmusWrite": {
+        "properties": {
+          "direction": {
+            "title": "Direction",
+            "type": "string"
+          },
+          "present": {
+            "title": "Present",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "direction",
+          "present"
+        ],
+        "title": "GazeNystagmusWrite",
+        "type": "object"
+      },
       "GrbasRead": {
         "properties": {
           "asthenia": {
@@ -8925,6 +8961,29 @@
           "version"
         ],
         "title": "HearingDeviceUpdate",
+        "type": "object"
+      },
+      "HintsDisplayRead": {
+        "properties": {
+          "engineVersion": {
+            "title": "Engineversion",
+            "type": "string"
+          },
+          "locale": {
+            "title": "Locale",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "locale",
+          "engineVersion"
+        ],
+        "title": "HintsDisplayRead",
         "type": "object"
       },
       "HistoryFieldConfig": {
@@ -13809,6 +13868,114 @@
           "version"
         ],
         "title": "OmeEpisodeUpdate",
+        "type": "object"
+      },
+      "OrthostaticBpRead": {
+        "properties": {
+          "diastolicStandingMmhg": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diastolicstandingmmhg"
+          },
+          "diastolicSupineMmhg": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diastolicsupinemmhg"
+          },
+          "systolicStandingMmhg": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Systolicstandingmmhg"
+          },
+          "systolicSupineMmhg": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Systolicsupinemmhg"
+          }
+        },
+        "title": "OrthostaticBpRead",
+        "type": "object"
+      },
+      "OrthostaticBpWrite": {
+        "properties": {
+          "diastolicStandingMmhg": {
+            "anyOf": [
+              {
+                "maximum": 200.0,
+                "minimum": 20.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diastolicstandingmmhg"
+          },
+          "diastolicSupineMmhg": {
+            "anyOf": [
+              {
+                "maximum": 200.0,
+                "minimum": 20.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diastolicsupinemmhg"
+          },
+          "systolicStandingMmhg": {
+            "anyOf": [
+              {
+                "maximum": 300.0,
+                "minimum": 40.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Systolicstandingmmhg"
+          },
+          "systolicSupineMmhg": {
+            "anyOf": [
+              {
+                "maximum": 300.0,
+                "minimum": 40.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Systolicsupinemmhg"
+          }
+        },
+        "title": "OrthostaticBpWrite",
         "type": "object"
       },
       "OtologyCreate": {
@@ -18810,6 +18977,199 @@
           "type"
         ],
         "title": "PlaceholderSpec",
+        "type": "object"
+      },
+      "PositionalTestRead": {
+        "properties": {
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "durationS": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Durations"
+          },
+          "fatigable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fatigable"
+          },
+          "latencyS": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latencys"
+          },
+          "nystagmusPresent": {
+            "title": "Nystagmuspresent",
+            "type": "boolean"
+          },
+          "publicId": {
+            "title": "Publicid",
+            "type": "string"
+          },
+          "reversalOnSitting": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reversalonsitting"
+          },
+          "sideTested": {
+            "title": "Sidetested",
+            "type": "string"
+          },
+          "symptoms": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symptoms"
+          },
+          "test": {
+            "title": "Test",
+            "type": "string"
+          }
+        },
+        "required": [
+          "publicId",
+          "test",
+          "sideTested",
+          "nystagmusPresent",
+          "direction",
+          "latencyS",
+          "durationS",
+          "fatigable",
+          "reversalOnSitting",
+          "symptoms"
+        ],
+        "title": "PositionalTestRead",
+        "type": "object"
+      },
+      "PositionalTestWrite": {
+        "properties": {
+          "direction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direction"
+          },
+          "durationS": {
+            "anyOf": [
+              {
+                "maximum": 600.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Durations"
+          },
+          "fatigable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fatigable"
+          },
+          "latencyS": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latencys"
+          },
+          "nystagmusPresent": {
+            "title": "Nystagmuspresent",
+            "type": "boolean"
+          },
+          "reversalOnSitting": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reversalonsitting"
+          },
+          "sideTested": {
+            "title": "Sidetested",
+            "type": "string"
+          },
+          "symptoms": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symptoms"
+          },
+          "test": {
+            "title": "Test",
+            "type": "string"
+          }
+        },
+        "required": [
+          "test",
+          "sideTested",
+          "nystagmusPresent"
+        ],
+        "title": "PositionalTestWrite",
         "type": "object"
       },
       "PrescriptionCreate": {
@@ -25220,6 +25580,13 @@
             "title": "Cardiovascularhistory",
             "type": "array"
           },
+          "cerebellarSigns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cerebellarsigns",
+            "type": "array"
+          },
           "character": {
             "title": "Character",
             "type": "string"
@@ -25251,6 +25618,17 @@
               }
             ]
           },
+          "dixHallpikeNeckContraindication": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dixhallpikeneckcontraindication"
+          },
           "encounterId": {
             "anyOf": [
               {
@@ -25278,6 +25656,93 @@
             ],
             "title": "Firstepisodeonsetdate"
           },
+          "fistulaTest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fistulatest"
+          },
+          "fixationRemoved": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixationremoved"
+          },
+          "fukuda": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fukuda"
+          },
+          "gaitTandem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gaittandem"
+          },
+          "gazeNystagmus": {
+            "items": {
+              "$ref": "#/components/schemas/GazeNystagmusRead"
+            },
+            "title": "Gazenystagmus",
+            "type": "array"
+          },
+          "headShaking": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headshaking"
+          },
+          "hints": {
+            "$ref": "#/components/schemas/HintsDisplayRead"
+          },
+          "hitLeft": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hitleft"
+          },
+          "hitRight": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hitright"
+          },
           "migraineFeatures": {
             "items": {
               "type": "string"
@@ -25292,6 +25757,27 @@
             "title": "Neurosymptoms",
             "type": "array"
           },
+          "nystagmusDegree": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nystagmusdegree"
+          },
+          "orthostaticBp": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrthostaticBpRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "patientId": {
             "title": "Patientid",
             "type": "string"
@@ -25305,9 +25791,93 @@
             "title": "Performedbyid",
             "type": "string"
           },
+          "positionalTests": {
+            "items": {
+              "$ref": "#/components/schemas/PositionalTestRead"
+            },
+            "title": "Positionaltests",
+            "type": "array"
+          },
           "publicId": {
             "title": "Publicid",
             "type": "string"
+          },
+          "rombergEyesClosed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rombergeyesclosed"
+          },
+          "rombergEyesOpen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rombergeyesopen"
+          },
+          "rombergSharpened": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rombergsharpened"
+          },
+          "skew": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skew"
+          },
+          "spontaneousBeatingDirection": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spontaneousbeatingdirection"
+          },
+          "spontaneousNystagmusDirection": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spontaneousnystagmusdirection"
+          },
+          "spontaneousNystagmusPresent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spontaneousnystagmuspresent"
           },
           "summary": {
             "$ref": "#/components/schemas/VertigoSummaryRead"
@@ -25322,6 +25892,17 @@
             },
             "title": "Triggers",
             "type": "array"
+          },
+          "unterberger": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unterberger"
           },
           "updatedAt": {
             "format": "date-time",
@@ -25352,6 +25933,28 @@
           "cardiovascularHistory",
           "dhi",
           "summary",
+          "hints",
+          "spontaneousNystagmusPresent",
+          "spontaneousNystagmusDirection",
+          "spontaneousBeatingDirection",
+          "fixationRemoved",
+          "nystagmusDegree",
+          "gazeNystagmus",
+          "hitRight",
+          "hitLeft",
+          "skew",
+          "headShaking",
+          "rombergEyesOpen",
+          "rombergEyesClosed",
+          "rombergSharpened",
+          "gaitTandem",
+          "fukuda",
+          "unterberger",
+          "cerebellarSigns",
+          "dixHallpikeNeckContraindication",
+          "fistulaTest",
+          "orthostaticBp",
+          "positionalTests",
           "version",
           "createdAt",
           "updatedAt"
@@ -25486,6 +26089,238 @@
           "version"
         ],
         "title": "VestibularAssessmentUpdate",
+        "type": "object"
+      },
+      "VestibularExamUpdate": {
+        "properties": {
+          "cerebellarSigns": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cerebellarsigns",
+            "type": "array"
+          },
+          "dixHallpikeNeckContraindication": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dixhallpikeneckcontraindication"
+          },
+          "fistulaTest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fistulatest"
+          },
+          "fixationRemoved": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixationremoved"
+          },
+          "fukuda": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fukuda"
+          },
+          "gaitTandem": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gaittandem"
+          },
+          "gazeNystagmus": {
+            "items": {
+              "$ref": "#/components/schemas/GazeNystagmusWrite"
+            },
+            "title": "Gazenystagmus",
+            "type": "array"
+          },
+          "headShaking": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headshaking"
+          },
+          "hitLeft": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hitleft"
+          },
+          "hitRight": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hitright"
+          },
+          "nystagmusDegree": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nystagmusdegree"
+          },
+          "orthostaticBp": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OrthostaticBpWrite"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "positionalTests": {
+            "items": {
+              "$ref": "#/components/schemas/PositionalTestWrite"
+            },
+            "title": "Positionaltests",
+            "type": "array"
+          },
+          "rombergEyesClosed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rombergeyesclosed"
+          },
+          "rombergEyesOpen": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rombergeyesopen"
+          },
+          "rombergSharpened": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rombergsharpened"
+          },
+          "skew": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skew"
+          },
+          "spontaneousBeatingDirection": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spontaneousbeatingdirection"
+          },
+          "spontaneousNystagmusDirection": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spontaneousnystagmusdirection"
+          },
+          "spontaneousNystagmusPresent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spontaneousnystagmuspresent"
+          },
+          "unterberger": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unterberger"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "VestibularExamUpdate",
         "type": "object"
       },
       "VocalFoldLesionRead": {
@@ -45786,6 +46621,95 @@
           }
         ],
         "summary": "Update Vestibular Assessment",
+        "tags": [
+          "vestibular"
+        ]
+      }
+    },
+    "/api/v1/vestibular-assessments/{assessment_id}/exam": {
+      "patch": {
+        "operationId": "update_vestibular_exam_api_v1_vestibular_assessments__assessment_id__exam_patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assessment_id",
+            "required": true,
+            "schema": {
+              "title": "Assessment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Clinic-Id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Clinic-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VestibularExamUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VestibularAssessmentRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Vestibular Exam",
         "tags": [
           "vestibular"
         ]

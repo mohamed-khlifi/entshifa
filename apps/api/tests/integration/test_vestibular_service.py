@@ -119,3 +119,34 @@ async def test_create_list_and_version_conflict() -> None:
             json=stale,
         )
         assert conflict.status_code == 409
+
+        current = patched.json()["version"]
+        exam = await client.patch(
+            f"/api/v1/vestibular-assessments/{assessment_id}/exam",
+            headers=headers,
+            json={
+                "version": current,
+                "hitRight": "overt",
+                "hitLeft": "no_saccade",
+                "skew": "absent",
+                "spontaneousNystagmusPresent": "present",
+                "spontaneousNystagmusDirection": "horizontal",
+                "positionalTests": [
+                    {
+                        "test": "dix_hallpike",
+                        "sideTested": "right",
+                        "nystagmusPresent": True,
+                        "direction": "upbeating_torsional",
+                        "latencyS": 5,
+                        "durationS": 20,
+                        "fatigable": True,
+                        "reversalOnSitting": False,
+                    }
+                ],
+            },
+        )
+        assert exam.status_code == 200, exam.text
+        hints = exam.json()["hints"]["text"]
+        assert "Head impulse right" in hints
+        assert "central" not in hints.casefold()
+        assert exam.json()["positionalTests"][0]["latencyS"] == 5

@@ -24,6 +24,10 @@ vi.mock("../hooks/use-vestibular", () => ({
     mutateAsync: vi.fn(),
     isPending: false,
   }),
+  useUpdateVestibularExam: () => ({
+    mutateAsync: vi.fn(),
+    isPending: false,
+  }),
 }));
 
 describe("VestibularWorkspace", () => {

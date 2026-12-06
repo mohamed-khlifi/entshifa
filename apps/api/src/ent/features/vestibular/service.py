@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -15,6 +16,7 @@ from ent.core.events.bus import get_event_bus
 from ent.core.schemas.base import PageSchema, PaginationParams
 from ent.core.security.principal import CurrentUser
 from ent.core.utils.ids import new_ulid
+from ent.engines.vestibular.hints import build_hints_display
 from ent.engines.vestibular.summary import build_vertigo_summary
 from ent.features.encounters.repository import EncounterRepository
 from ent.features.patients.models import Patient
@@ -31,8 +33,10 @@ from ent.features.users.models import User
 from ent.features.vestibular.constants import CONTENT_LOCALES, DHI_INSTRUMENT_CODE
 from ent.features.vestibular.events import (
     vestibular_created_event,
+    vestibular_exam_recorded_event,
     vestibular_updated_event,
 )
+from ent.features.vestibular.exam_rules import validate_exam_payload
 from ent.features.vestibular.exceptions import (
     VestibularAssessmentNotFoundError,
     VestibularIdempotencyMismatchError,
@@ -41,20 +45,26 @@ from ent.features.vestibular.exceptions import (
 from ent.features.vestibular.mapping import (
     auditory_to_json,
     dhi_summary,
+    hints_input_from_row,
+    hints_read,
+    positional_read,
     summary_input_from_row,
     summary_read,
     to_assessment_read,
     to_page,
 )
 from ent.features.vestibular.models import (
+    PositionalTest,
     VestibularAssessment,
     VestibularRequestIdempotency,
 )
 from ent.features.vestibular.repository import (
+    PositionalTestRepository,
     VestibularAssessmentRepository,
     VestibularIdempotencyRepository,
 )
 from ent.features.vestibular.rules import validate_history_payload
+from ent.features.vestibular.schemas.exam import VestibularExamUpdate
 from ent.features.vestibular.schemas.requests import (
     VestibularAssessmentCreate,
     VestibularAssessmentUpdate,
@@ -219,6 +229,75 @@ class VestibularService:
             )
         return await self._present(user, row.public_id, content_locale=locale)
 
+    async def update_exam(
+        self,
+        *,
+        user: CurrentUser,
+        public_id: str,
+        body: VestibularExamUpdate,
+        content_locale: str,
+    ) -> VestibularAssessmentRead:
+        self._bind(user)
+        locale = _locale(content_locale)
+        validate_exam_payload(body)
+        row = await self._require(user, public_id)
+        if row.version != body.version:
+            raise VestibularVersionConflictError(
+                server_version=row.version,
+                client_version=body.version,
+            )
+        row.spontaneous_nystagmus_present = body.spontaneous_nystagmus_present
+        row.spontaneous_nystagmus_direction = body.spontaneous_nystagmus_direction
+        row.spontaneous_beating_direction = body.spontaneous_beating_direction
+        row.fixation_removed = body.fixation_removed
+        row.nystagmus_degree = body.nystagmus_degree
+        row.gaze_nystagmus = [
+            {"direction": item.direction, "present": item.present}
+            for item in body.gaze_nystagmus
+        ]
+        row.hit_right = body.hit_right
+        row.hit_left = body.hit_left
+        row.skew = body.skew
+        row.head_shaking = body.head_shaking
+        row.romberg_eyes_open = body.romberg_eyes_open
+        row.romberg_eyes_closed = body.romberg_eyes_closed
+        row.romberg_sharpened = body.romberg_sharpened
+        row.gait_tandem = body.gait_tandem
+        row.fukuda = body.fukuda
+        row.unterberger = body.unterberger
+        row.cerebellar_signs = list(body.cerebellar_signs)
+        row.dix_hallpike_neck_contraindication = body.dix_hallpike_neck_contraindication
+        row.fistula_test = body.fistula_test
+        row.orthostatic_bp = (
+            body.orthostatic_bp.model_dump(mode="json")
+            if body.orthostatic_bp is not None
+            else None
+        )
+        row.version = row.version + 1
+        row.updated_by_id = user.user_id
+        await self._sync_positional(user, row, body)
+        build_hints_display(hints_input_from_row(row), locale=locale)
+        self._audit.record_write(
+            action="update",
+            entity=row,
+            clinic_id=user.clinic_id,
+            patient_id=row.patient_id,
+        )
+        await self._session.commit()
+        patient_row = await PatientRepository(
+            self._session,
+            clinic_id=user.clinic_id,
+        ).get(int(row.patient_id))
+        if patient_row is not None:
+            await get_event_bus().publish(
+                vestibular_exam_recorded_event(
+                    assessment_public_id=row.public_id,
+                    patient_public_id=patient_row.public_id,
+                    clinic_id=user.clinic_id,
+                ),
+            )
+        return await self._present(user, row.public_id, content_locale=locale)
+
     async def get_assessment(
         self,
         *,
@@ -313,6 +392,14 @@ class VestibularService:
         dhi_row = await self._load_dhi(user, row.dhi_response_id)
         summary_input = summary_input_from_row(row, dhi=dhi_row)
         summary_result = build_vertigo_summary(summary_input, locale=content_locale)
+        positional = await PositionalTestRepository(
+            self._session,
+            clinic_id=user.clinic_id,
+        ).list_for_assessment(int(row.id))
+        hints_result = build_hints_display(
+            hints_input_from_row(row),
+            locale=content_locale,
+        )
         return to_assessment_read(
             row,
             patient_public_id=patient.public_id,
@@ -320,6 +407,8 @@ class VestibularService:
             performed_by_public_id=performer_public_id,
             summary=summary_read(summary_result, locale=content_locale),
             dhi=dhi_summary(dhi_row),
+            hints=hints_read(hints_result, locale=content_locale),
+            positional_tests=[positional_read(item) for item in positional],
         )
 
     async def _require(
@@ -473,6 +562,57 @@ class VestibularService:
     def _bind(self, user: CurrentUser) -> None:
         set_user_id(user.user_id)
         set_clinic_id(user.clinic_id)
+
+    async def _sync_positional(
+        self,
+        user: CurrentUser,
+        row: VestibularAssessment,
+        body: VestibularExamUpdate,
+    ) -> None:
+        repo = PositionalTestRepository(self._session, clinic_id=user.clinic_id)
+        existing = await repo.list_for_assessment(int(row.id))
+        by_key = {(item.test, item.side_tested): item for item in existing}
+        seen: set[tuple[str, str]] = set()
+        now = datetime.now(UTC).replace(tzinfo=None)
+        for item in body.positional_tests:
+            key = (item.test, item.side_tested)
+            seen.add(key)
+            current = by_key.get(key)
+            if current is None:
+                await repo.add(
+                    PositionalTest(
+                        public_id=new_ulid(),
+                        clinic_id=user.clinic_id,
+                        vestibular_assessment_id=int(row.id),
+                        test=item.test,
+                        side_tested=item.side_tested,
+                        nystagmus_present=item.nystagmus_present,
+                        direction=item.direction,
+                        latency_s=item.latency_s,
+                        duration_s=item.duration_s,
+                        fatigable=item.fatigable,
+                        reversal_on_sitting=item.reversal_on_sitting,
+                        symptoms=item.symptoms,
+                        created_by_id=user.user_id,
+                        updated_by_id=user.user_id,
+                    ),
+                )
+                continue
+            current.nystagmus_present = item.nystagmus_present
+            current.direction = item.direction
+            current.latency_s = item.latency_s
+            current.duration_s = item.duration_s
+            current.fatigable = item.fatigable
+            current.reversal_on_sitting = item.reversal_on_sitting
+            current.symptoms = item.symptoms
+            current.deleted_at = None
+            current.updated_by_id = user.user_id
+            current.version = current.version + 1
+        for key, current in by_key.items():
+            if key not in seen and current.deleted_at is None:
+                current.deleted_at = now
+                current.deleted_by_id = user.user_id
+                current.updated_by_id = user.user_id
 
 
 def _locale(value: str) -> str:
