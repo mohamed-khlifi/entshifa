@@ -130,13 +130,13 @@ converts; never do it by hand.
 - Tenant scoping verified for any new query.
 - If the change touches a clinical calculation, the engine `VERSION` is bumped
   and the reference is recorded.
-- Before pushing, run the Makefile CI targets with the API virtualenv Python
-  (`apps/api/.venv`) and npm. API lint includes `ruff format --check` (run
-  `python -m ruff format src tests` in `apps/api` after edits). A skipped test
-  is not a pass. If a probe is skipped because timezone data is missing
-  (`Europe/Paris`,
-  `ZoneInfoNotFoundError`), run that query against local MySQL 8.4 anyway.
-  CI has tzdata and will execute it.
+- Before pushing, run **`make ci-fast`** or **`scripts/ci-fast.ps1`** (optionally
+  `-FeatureIntegration <domain>` for one integration file set). Do **not** run
+  `make test-cov`, `make migrate-check`, or a second full `pytest --cov` in
+  parallel locally—GitHub Actions owns coverage and migration probes. Clear
+  `DATABASE_URL` if it points at `entshifa_migration_ci`. API lint includes
+  `ruff format --check` (run `python -m ruff format src tests` in `apps/api`
+  after edits). A skipped test is not a pass.
 - After **you** push to GitHub (or the user asked you to push), verify CI yourself
   with the [GitHub CLI](https://cli.github.com/) (`gh`). Do not ask the user to
   check Actions unless `gh` is missing or not authenticated.

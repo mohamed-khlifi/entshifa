@@ -17,5 +17,5 @@ When this agent pushes to `origin` (or completes a user-requested push):
 5. Tell the user the run URL or conclusion; do not leave verification to them
    by default.
 
-Local Makefile targets (`make lint-api`, tests, etc.) run before push; `gh`
-confirms what ran on GitHub.
+Before push, run `make ci-fast` or `scripts/ci-fast.ps1` only (not `test-cov` /
+`migrate-check` locally). After push, `gh` watches the full GitHub CI run.

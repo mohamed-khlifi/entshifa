@@ -8,7 +8,7 @@ WEB_DIR := apps/web
 
 .PHONY: dev dev-down dev-logs worker help
 .PHONY: lint lint-api lint-web typecheck typecheck-api typecheck-web
-.PHONY: test test-unit test-integration test-clinical test-cov import-check migrate-check
+.PHONY: test test-unit test-integration test-clinical test-cov import-check migrate-check ci-fast
 .PHONY: contracts contracts-check i18n-check anonymize build-web e2e security
 
 help: ## Show available targets
@@ -65,6 +65,14 @@ test-cov: ## Full suite with coverage thresholds
 	cd $(API_DIR) && python scripts/check_coverage.py
 
 test: test-unit ## Default: fast tests only (use test-cov in CI)
+
+FEATURE_INTEGRATION ?=
+
+ci-fast: lint typecheck import-check test-unit test-clinical contracts-check i18n-check ## Pre-push (~min); no test-cov/migrate-check
+	cd $(WEB_DIR) && npm run test -- --run
+ifneq ($(FEATURE_INTEGRATION),)
+	cd $(API_DIR) && python -m pytest tests/integration/test_$(FEATURE_INTEGRATION)*.py -q
+endif
 
 migrate: ## Apply Alembic migrations to head
 	cd $(API_DIR) && python -m alembic upgrade head
