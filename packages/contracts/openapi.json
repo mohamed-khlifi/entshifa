@@ -2540,6 +2540,31 @@
         "title": "AudiologyReportInput",
         "type": "object"
       },
+      "AuditorySymptomWrite": {
+        "properties": {
+          "laterality": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Laterality"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "symptom": {
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Symptom",
+            "type": "string"
+          }
+        },
+        "required": [
+          "symptom"
+        ],
+        "title": "AuditorySymptomWrite",
+        "type": "object"
+      },
       "BiopsyWrite": {
         "properties": {
           "laboratoryLocale": {
@@ -4423,6 +4448,50 @@
           }
         },
         "title": "CustomRoleUpdate",
+        "type": "object"
+      },
+      "DhiSummaryRead": {
+        "properties": {
+          "completedAt": {
+            "format": "date-time",
+            "title": "Completedat",
+            "type": "string"
+          },
+          "responseId": {
+            "title": "Responseid",
+            "type": "string"
+          },
+          "severityBand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Severityband"
+          },
+          "subscaleScores": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Subscalescores",
+            "type": "object"
+          },
+          "totalScore": {
+            "title": "Totalscore",
+            "type": "string"
+          }
+        },
+        "required": [
+          "responseId",
+          "totalScore",
+          "subscaleScores",
+          "severityBand",
+          "completedAt"
+        ],
+        "title": "DhiSummaryRead",
         "type": "object"
       },
       "DiagnosisFavoriteRead": {
@@ -15521,6 +15590,26 @@
         "title": "PageSchema[UserRead]",
         "type": "object"
       },
+      "PageSchema_VestibularAssessmentRead_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/VestibularAssessmentRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ],
+        "title": "PageSchema[VestibularAssessmentRead]",
+        "type": "object"
+      },
       "PageSchema_WaitingRoomEntryRead_": {
         "properties": {
           "items": {
@@ -23625,6 +23714,27 @@
         "title": "SubscaleInput",
         "type": "object"
       },
+      "SummaryFlagRead": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Detail",
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "detail"
+        ],
+        "title": "SummaryFlagRead",
+        "type": "object"
+      },
       "TaperRequest": {
         "properties": {
           "daysPerStep": {
@@ -24917,6 +25027,465 @@
           "nameKey"
         ],
         "title": "ValueSetSummaryRead",
+        "type": "object"
+      },
+      "VertigoSummaryRead": {
+        "properties": {
+          "engineVersion": {
+            "title": "Engineversion",
+            "type": "string"
+          },
+          "flags": {
+            "items": {
+              "$ref": "#/components/schemas/SummaryFlagRead"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "locale": {
+            "title": "Locale",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "locale",
+          "engineVersion",
+          "flags"
+        ],
+        "title": "VertigoSummaryRead",
+        "type": "object"
+      },
+      "VestibularAssessmentCreate": {
+        "properties": {
+          "associatedFeatures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Associatedfeatures",
+            "type": "array"
+          },
+          "auditorySymptoms": {
+            "items": {
+              "$ref": "#/components/schemas/AuditorySymptomWrite"
+            },
+            "title": "Auditorysymptoms",
+            "type": "array"
+          },
+          "cardiovascularHistory": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cardiovascularhistory",
+            "type": "array"
+          },
+          "character": {
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Character",
+            "type": "string"
+          },
+          "currentEpisodeOnsetDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currentepisodeonsetdate"
+          },
+          "dhiResponsePublicId": {
+            "anyOf": [
+              {
+                "maxLength": 26,
+                "minLength": 26,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dhiresponsepublicid"
+          },
+          "encounterPublicId": {
+            "anyOf": [
+              {
+                "maxLength": 26,
+                "minLength": 26,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Encounterpublicid"
+          },
+          "episodeDuration": {
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Episodeduration",
+            "type": "string"
+          },
+          "firstEpisodeOnsetDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Firstepisodeonsetdate"
+          },
+          "migraineFeatures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Migrainefeatures",
+            "type": "array"
+          },
+          "neuroSymptoms": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Neurosymptoms",
+            "type": "array"
+          },
+          "patientPublicId": {
+            "maxLength": 26,
+            "minLength": 26,
+            "title": "Patientpublicid",
+            "type": "string"
+          },
+          "performedAt": {
+            "format": "date-time",
+            "title": "Performedat",
+            "type": "string"
+          },
+          "timingPattern": {
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Timingpattern",
+            "type": "string"
+          },
+          "triggers": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Triggers",
+            "type": "array"
+          }
+        },
+        "required": [
+          "character",
+          "timingPattern",
+          "episodeDuration",
+          "triggers",
+          "patientPublicId",
+          "performedAt"
+        ],
+        "title": "VestibularAssessmentCreate",
+        "type": "object"
+      },
+      "VestibularAssessmentRead": {
+        "properties": {
+          "associatedFeatures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Associatedfeatures",
+            "type": "array"
+          },
+          "auditorySymptoms": {
+            "items": {
+              "$ref": "#/components/schemas/AuditorySymptomWrite"
+            },
+            "title": "Auditorysymptoms",
+            "type": "array"
+          },
+          "cardiovascularHistory": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cardiovascularhistory",
+            "type": "array"
+          },
+          "character": {
+            "title": "Character",
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "title": "Createdat",
+            "type": "string"
+          },
+          "currentEpisodeOnsetDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currentepisodeonsetdate"
+          },
+          "dhi": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DhiSummaryRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "encounterId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Encounterid"
+          },
+          "episodeDuration": {
+            "title": "Episodeduration",
+            "type": "string"
+          },
+          "firstEpisodeOnsetDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Firstepisodeonsetdate"
+          },
+          "migraineFeatures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Migrainefeatures",
+            "type": "array"
+          },
+          "neuroSymptoms": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Neurosymptoms",
+            "type": "array"
+          },
+          "patientId": {
+            "title": "Patientid",
+            "type": "string"
+          },
+          "performedAt": {
+            "format": "date-time",
+            "title": "Performedat",
+            "type": "string"
+          },
+          "performedById": {
+            "title": "Performedbyid",
+            "type": "string"
+          },
+          "publicId": {
+            "title": "Publicid",
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/VertigoSummaryRead"
+          },
+          "timingPattern": {
+            "title": "Timingpattern",
+            "type": "string"
+          },
+          "triggers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Triggers",
+            "type": "array"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "publicId",
+          "patientId",
+          "encounterId",
+          "performedAt",
+          "performedById",
+          "character",
+          "timingPattern",
+          "episodeDuration",
+          "firstEpisodeOnsetDate",
+          "currentEpisodeOnsetDate",
+          "triggers",
+          "auditorySymptoms",
+          "neuroSymptoms",
+          "migraineFeatures",
+          "associatedFeatures",
+          "cardiovascularHistory",
+          "dhi",
+          "summary",
+          "version",
+          "createdAt",
+          "updatedAt"
+        ],
+        "title": "VestibularAssessmentRead",
+        "type": "object"
+      },
+      "VestibularAssessmentUpdate": {
+        "properties": {
+          "associatedFeatures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Associatedfeatures",
+            "type": "array"
+          },
+          "auditorySymptoms": {
+            "items": {
+              "$ref": "#/components/schemas/AuditorySymptomWrite"
+            },
+            "title": "Auditorysymptoms",
+            "type": "array"
+          },
+          "cardiovascularHistory": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cardiovascularhistory",
+            "type": "array"
+          },
+          "character": {
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Character",
+            "type": "string"
+          },
+          "currentEpisodeOnsetDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currentepisodeonsetdate"
+          },
+          "dhiResponsePublicId": {
+            "anyOf": [
+              {
+                "maxLength": 26,
+                "minLength": 26,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dhiresponsepublicid"
+          },
+          "episodeDuration": {
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Episodeduration",
+            "type": "string"
+          },
+          "firstEpisodeOnsetDate": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Firstepisodeonsetdate"
+          },
+          "migraineFeatures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Migrainefeatures",
+            "type": "array"
+          },
+          "neuroSymptoms": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Neurosymptoms",
+            "type": "array"
+          },
+          "performedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Performedat"
+          },
+          "timingPattern": {
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Timingpattern",
+            "type": "string"
+          },
+          "triggers": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Triggers",
+            "type": "array"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "character",
+          "timingPattern",
+          "episodeDuration",
+          "triggers",
+          "version"
+        ],
+        "title": "VestibularAssessmentUpdate",
         "type": "object"
       },
       "VocalFoldLesionRead": {
@@ -39450,6 +40019,124 @@
         ]
       }
     },
+    "/api/v1/patients/{patient_id}/vestibular-assessments": {
+      "get": {
+        "operationId": "list_vestibular_assessments_api_v1_patients__patient_id__vestibular_assessments_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "patient_id",
+            "required": true,
+            "schema": {
+              "title": "Patient Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "encounter_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Encounter Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 25,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Clinic-Id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Clinic-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageSchema_VestibularAssessmentRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List Vestibular Assessments",
+        "tags": [
+          "vestibular"
+        ]
+      }
+    },
     "/api/v1/permissions": {
       "get": {
         "operationId": "list_permissions_api_v1_permissions_get",
@@ -44839,6 +45526,268 @@
         "summary": "Revoke Role",
         "tags": [
           "users"
+        ]
+      }
+    },
+    "/api/v1/vestibular-assessments": {
+      "post": {
+        "operationId": "create_vestibular_assessment_api_v1_vestibular_assessments_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-Clinic-Id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Clinic-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VestibularAssessmentCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VestibularAssessmentRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Vestibular Assessment",
+        "tags": [
+          "vestibular"
+        ]
+      }
+    },
+    "/api/v1/vestibular-assessments/{assessment_id}": {
+      "get": {
+        "operationId": "get_vestibular_assessment_api_v1_vestibular_assessments__assessment_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assessment_id",
+            "required": true,
+            "schema": {
+              "title": "Assessment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Clinic-Id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Clinic-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VestibularAssessmentRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Vestibular Assessment",
+        "tags": [
+          "vestibular"
+        ]
+      },
+      "patch": {
+        "operationId": "update_vestibular_assessment_api_v1_vestibular_assessments__assessment_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assessment_id",
+            "required": true,
+            "schema": {
+              "title": "Assessment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Clinic-Id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Clinic-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VestibularAssessmentUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VestibularAssessmentRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update Vestibular Assessment",
+        "tags": [
+          "vestibular"
         ]
       }
     },

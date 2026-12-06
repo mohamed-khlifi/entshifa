@@ -326,3 +326,11 @@ export type PublicQuestionnaireSessionRead =
 export type PublicInstrumentItemRead = Schemas["PublicInstrumentItemRead"];
 export type PublicInstrumentOptionRead = Schemas["PublicInstrumentOptionRead"];
 export type QuestionnaireAnswerRead = Schemas["QuestionnaireAnswerRead"];
+
+export type VestibularAssessmentRead = Schemas["VestibularAssessmentRead"];
+export type VestibularAssessmentCreate = Schemas["VestibularAssessmentCreate"];
+export type VestibularAssessmentUpdate = Schemas["VestibularAssessmentUpdate"];
+export type PageSchemaVestibularAssessmentRead =
+  Schemas["PageSchema_VestibularAssessmentRead_"];
+export type VertigoSummaryRead = Schemas["VertigoSummaryRead"];
+export type DhiSummaryRead = Schemas["DhiSummaryRead"];

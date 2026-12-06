@@ -10,7 +10,7 @@ Reference: feature spec section 9. Architecture section 25.9.
 
 ---
 
-## - [ ] P6-01 Structured vertigo history (backend and frontend)
+## - [x] P6-01 Structured vertigo history (backend and frontend)
 
 The timing-and-triggers approach: character, timing pattern, episode duration,
 triggers, auditory symptoms and side, neurological symptoms, migraine features,

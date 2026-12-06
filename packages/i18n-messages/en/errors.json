@@ -105,6 +105,12 @@
     "not_found": "That otology exam was not found.",
     "version_conflict": "This otology exam was updated by someone else. Reload and try again."
   },
+  "vestibular": {
+    "idempotency_mismatch": "This request no longer matches the earlier idempotency key.",
+    "invalid_history": "The vertigo history is incomplete or inconsistent.",
+    "not_found": "That vestibular assessment was not found.",
+    "version_conflict": "This vertigo history was updated by someone else. Reload and try again."
+  },
   "questionnaire": {
     "instrument_not_found": "That questionnaire was not found.",
     "code_conflict": "An instrument with this code already exists for the clinic.",

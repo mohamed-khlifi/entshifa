@@ -105,6 +105,12 @@
     "not_found": "Cet examen otologique est introuvable.",
     "version_conflict": "Cet examen otologique a été modifié. Rechargez puis réessayez."
   },
+  "vestibular": {
+    "idempotency_mismatch": "Cette requête ne correspond plus à la clé d'idempotence initiale.",
+    "invalid_history": "L'anamnèse vertigineuse est incomplète ou incohérente.",
+    "not_found": "Cette évaluation vestibulaire est introuvable.",
+    "version_conflict": "Cette anamnèse a été modifiée ailleurs. Rechargez puis réessayez."
+  },
   "questionnaire": {
     "instrument_not_found": "Ce questionnaire est introuvable.",
     "code_conflict": "Un instrument avec ce code existe déjà pour la clinique.",

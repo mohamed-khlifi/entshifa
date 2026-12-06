@@ -24,6 +24,7 @@ from ent.features.procedures.service import ProcedureRecordService
 from ent.features.questionnaires.flow_service import QuestionnaireFlowService
 from ent.features.recalls.service import RecallService
 from ent.features.scheduling.service import SchedulingService
+from ent.features.vestibular.service import VestibularService
 
 _ = _registered
 
@@ -66,6 +67,7 @@ def test_clinical_read_methods_record_access() -> None:
         (AbrResultService, ("list_", "get_")),
         (QuestionnaireFlowService, ("list_", "get_", "public_get_")),
         (CalculatorService, ("list_", "get_")),
+        (VestibularService, ("list_", "get_")),
     )
     missing: list[str] = []
     for cls, prefixes in expectations:

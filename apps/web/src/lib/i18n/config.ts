@@ -59,6 +59,7 @@ export const MESSAGE_NAMESPACES = [
   "recalls",
   "questionnaires",
   "calculators",
+  "vestibular",
 ] as const;
 
 export type MessageNamespace = (typeof MESSAGE_NAMESPACES)[number];

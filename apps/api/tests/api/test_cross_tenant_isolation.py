@@ -47,6 +47,7 @@ from ent.features.recalls.models import Recall
 from ent.features.scheduling.models import Appointment, AppointmentType
 from ent.features.terminology.models import CodeSystem, Concept
 from ent.features.users.models import User
+from ent.features.vestibular.models import VestibularAssessment
 from ent.main import create_app
 from ent.seeds.identity import ensure_role, ensure_user_with_role
 from ent.seeds.terminology import seed_terminology
@@ -545,6 +546,31 @@ async def test_registered_routes_do_not_leak_across_tenants() -> None:
             )
         )
 
+        assessment_public_id = new_ulid()
+        session.add(
+            VestibularAssessment(
+                public_id=assessment_public_id,
+                clinic_id=other.id,
+                patient_id=int(patient.id),
+                encounter_id=int(encounter.id),
+                performed_at=datetime(2026, 6, 15, 10, 0, 0),
+                performed_by_id=other_user.id,
+                character="spinning",
+                timing_pattern="recurrent",
+                episode_duration="seconds",
+                triggers=["head_position"],
+                auditory_symptoms={"items": []},
+                neuro_symptoms=[],
+                migraine_features=[],
+                associated_features=[],
+                cardiovascular_history=[],
+                summary_text="secret summary",
+                summary_locale="en",
+                created_by_id=other_user.id,
+                updated_by_id=other_user.id,
+            )
+        )
+
         ids = {
             "patient_id": patient.public_id,
             "site_id": site.public_id,
@@ -583,6 +609,7 @@ async def test_registered_routes_do_not_leak_across_tenants() -> None:
             "ome_id": new_ulid(),
             "instrument_id": instrument_public_id,
             "response_id": new_ulid(),
+            "assessment_id": assessment_public_id,
         }
         forbidden = [
             patient.public_id,

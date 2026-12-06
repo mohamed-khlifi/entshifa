@@ -1,0 +1,116 @@
+{
+  "actions": {
+    "newAssessment": "New assessment",
+    "reload": "Reload",
+    "save": "Save history"
+  },
+  "alerts": {
+    "neuroRedFlag": "Neurological symptoms are documented. Review urgently before examination.",
+    "versionConflict": "This assessment was updated elsewhere. Reload the latest version."
+  },
+  "dhi": {
+    "empty": "No DHI linked yet. Send the DHI from questionnaires before the visit.",
+    "physical": "Physical subscale: {score}",
+    "severity": "Severity: {band}",
+    "title": "Dizziness handicap index",
+    "total": "Total: {score}"
+  },
+  "fields": {
+    "associated": "Associated features",
+    "auditory": "Auditory symptoms",
+    "cardiovascular": "Cardiovascular history and medications",
+    "character": "Symptom character",
+    "currentOnset": "Current episode onset",
+    "duration": "Typical episode duration",
+    "firstOnset": "First episode onset",
+    "migraine": "Migraine features",
+    "neuro": "Neurological symptoms",
+    "timing": "Timing pattern",
+    "triggers": "Triggers"
+  },
+  "options": {
+    "associated": {
+      "anxiety_avoidance": "Anxiety or avoidance",
+      "falls": "Falls",
+      "injuries": "Injuries related to dizziness",
+      "nausea_vomiting": "Nausea or vomiting"
+    },
+    "auditory": {
+      "aural_fullness": "Aural fullness",
+      "hearing_loss": "Hearing loss",
+      "tinnitus": "Tinnitus"
+    },
+    "cardiovascular": {
+      "antihypertensive_meds": "Antihypertensive medications",
+      "arrhythmia": "Arrhythmia",
+      "hypertension": "Hypertension",
+      "ototoxic_meds": "Ototoxic medications",
+      "other_dizziness_meds": "Medications that may cause dizziness",
+      "syncope_history": "Syncope history"
+    },
+    "character": {
+      "imbalance": "Imbalance",
+      "lightheadedness": "Lightheadedness",
+      "presyncope": "About to faint",
+      "spinning": "Spinning vertigo",
+      "swaying": "Swaying",
+      "visual_disturbance": "Visual disturbance"
+    },
+    "duration": {
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds",
+      "under_hour": "Under an hour",
+      "under_minute": "Under a minute"
+    },
+    "laterality": {
+      "bilateral": "Both ears",
+      "left": "Left",
+      "na": "Not applicable",
+      "right": "Right"
+    },
+    "migraine": {
+      "migraine_history": "Migraine history",
+      "phonophobia": "Phonophobia during attacks",
+      "photophobia": "Photophobia during attacks",
+      "visual_aura": "Visual aura"
+    },
+    "neuro": {
+      "diplopia": "Diplopia",
+      "dysphagia": "Dysphagia",
+      "dysarthria": "Dysarthria",
+      "loss_of_consciousness": "Loss of consciousness",
+      "numbness": "Numbness",
+      "severe_headache": "Severe headache",
+      "weakness": "Weakness"
+    },
+    "timing": {
+      "continuous": "Continuous",
+      "recurrent": "Recurrent episodes",
+      "single_episode": "Single episode"
+    },
+    "triggers": {
+      "head_position": "Head position change",
+      "menstruation": "Menstruation",
+      "sound_or_pressure": "Loud sound or pressure",
+      "spontaneous": "Spontaneous (not positional)",
+      "standing_up": "Standing up",
+      "stress": "Stress",
+      "visual_motion": "Visual motion"
+    }
+  },
+  "state": {
+    "empty": "No vertigo history yet for this patient.",
+    "error": "The vestibular record could not be loaded.",
+    "loading": "Loading vestibular history…",
+    "saved": "History saved."
+  },
+  "summary": {
+    "title": "Pre-exam summary"
+  },
+  "title": "Vertigo history",
+  "validation": {
+    "required": "Complete the required fields before saving."
+  }
+}

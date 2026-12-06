@@ -2391,6 +2391,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/patients/{patient_id}/vestibular-assessments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Vestibular Assessments */
+        get: operations["list_vestibular_assessments_api_v1_patients__patient_id__vestibular_assessments_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/permissions": {
         parameters: {
             query?: never;
@@ -3261,6 +3278,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vestibular-assessments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Vestibular Assessment */
+        post: operations["create_vestibular_assessment_api_v1_vestibular_assessments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vestibular-assessments/{assessment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Vestibular Assessment */
+        get: operations["get_vestibular_assessment_api_v1_vestibular_assessments__assessment_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Vestibular Assessment */
+        patch: operations["update_vestibular_assessment_api_v1_vestibular_assessments__assessment_id__patch"];
+        trace?: never;
+    };
     "/health/live": {
         parameters: {
             query?: never;
@@ -3973,6 +4025,12 @@ export interface components {
             /** Conclusion */
             conclusion?: string | null;
         };
+        /** AuditorySymptomWrite */
+        AuditorySymptomWrite: {
+            laterality?: components["schemas"]["Laterality"] | null;
+            /** Symptom */
+            symptom: string;
+        };
         /** BiopsyWrite */
         BiopsyWrite: {
             /**
@@ -4559,6 +4617,24 @@ export interface components {
             nameKey?: string | null;
             /** Permissioncodes */
             permissionCodes?: string[] | null;
+        };
+        /** DhiSummaryRead */
+        DhiSummaryRead: {
+            /**
+             * Completedat
+             * Format: date-time
+             */
+            completedAt: string;
+            /** Responseid */
+            responseId: string;
+            /** Severityband */
+            severityBand: string | null;
+            /** Subscalescores */
+            subscaleScores: {
+                [key: string]: string;
+            };
+            /** Totalscore */
+            totalScore: string;
         };
         /** DiagnosisFavoriteRead */
         DiagnosisFavoriteRead: {
@@ -7648,6 +7724,12 @@ export interface components {
             items: components["schemas"]["UserRead"][];
             page: components["schemas"]["PageMeta"];
         };
+        /** PageSchema[VestibularAssessmentRead] */
+        PageSchema_VestibularAssessmentRead_: {
+            /** Items */
+            items: components["schemas"]["VestibularAssessmentRead"][];
+            page: components["schemas"]["PageMeta"];
+        };
         /** PageSchema[WaitingRoomEntryRead] */
         PageSchema_WaitingRoomEntryRead_: {
             /** Items */
@@ -9877,6 +9959,15 @@ export interface components {
             /** Itemcodes */
             itemCodes: string[];
         };
+        /** SummaryFlagRead */
+        SummaryFlagRead: {
+            /** Code */
+            code: string;
+            /** Detail */
+            detail: {
+                [key: string]: string;
+            };
+        };
         /** TaperRequest */
         TaperRequest: {
             /** Daysperstep */
@@ -10220,6 +10311,136 @@ export interface components {
             descriptionKey?: string | null;
             /** Namekey */
             nameKey: string;
+        };
+        /** VertigoSummaryRead */
+        VertigoSummaryRead: {
+            /** Engineversion */
+            engineVersion: string;
+            /** Flags */
+            flags: components["schemas"]["SummaryFlagRead"][];
+            /** Locale */
+            locale: string;
+            /** Text */
+            text: string;
+        };
+        /** VestibularAssessmentCreate */
+        VestibularAssessmentCreate: {
+            /** Associatedfeatures */
+            associatedFeatures?: string[];
+            /** Auditorysymptoms */
+            auditorySymptoms?: components["schemas"]["AuditorySymptomWrite"][];
+            /** Cardiovascularhistory */
+            cardiovascularHistory?: string[];
+            /** Character */
+            character: string;
+            /** Currentepisodeonsetdate */
+            currentEpisodeOnsetDate?: string | null;
+            /** Dhiresponsepublicid */
+            dhiResponsePublicId?: string | null;
+            /** Encounterpublicid */
+            encounterPublicId?: string | null;
+            /** Episodeduration */
+            episodeDuration: string;
+            /** Firstepisodeonsetdate */
+            firstEpisodeOnsetDate?: string | null;
+            /** Migrainefeatures */
+            migraineFeatures?: string[];
+            /** Neurosymptoms */
+            neuroSymptoms?: string[];
+            /** Patientpublicid */
+            patientPublicId: string;
+            /**
+             * Performedat
+             * Format: date-time
+             */
+            performedAt: string;
+            /** Timingpattern */
+            timingPattern: string;
+            /** Triggers */
+            triggers: string[];
+        };
+        /** VestibularAssessmentRead */
+        VestibularAssessmentRead: {
+            /** Associatedfeatures */
+            associatedFeatures: string[];
+            /** Auditorysymptoms */
+            auditorySymptoms: components["schemas"]["AuditorySymptomWrite"][];
+            /** Cardiovascularhistory */
+            cardiovascularHistory: string[];
+            /** Character */
+            character: string;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+            /** Currentepisodeonsetdate */
+            currentEpisodeOnsetDate: string | null;
+            dhi: components["schemas"]["DhiSummaryRead"] | null;
+            /** Encounterid */
+            encounterId: string | null;
+            /** Episodeduration */
+            episodeDuration: string;
+            /** Firstepisodeonsetdate */
+            firstEpisodeOnsetDate: string | null;
+            /** Migrainefeatures */
+            migraineFeatures: string[];
+            /** Neurosymptoms */
+            neuroSymptoms: string[];
+            /** Patientid */
+            patientId: string;
+            /**
+             * Performedat
+             * Format: date-time
+             */
+            performedAt: string;
+            /** Performedbyid */
+            performedById: string;
+            /** Publicid */
+            publicId: string;
+            summary: components["schemas"]["VertigoSummaryRead"];
+            /** Timingpattern */
+            timingPattern: string;
+            /** Triggers */
+            triggers: string[];
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+            /** Version */
+            version: number;
+        };
+        /** VestibularAssessmentUpdate */
+        VestibularAssessmentUpdate: {
+            /** Associatedfeatures */
+            associatedFeatures?: string[];
+            /** Auditorysymptoms */
+            auditorySymptoms?: components["schemas"]["AuditorySymptomWrite"][];
+            /** Cardiovascularhistory */
+            cardiovascularHistory?: string[];
+            /** Character */
+            character: string;
+            /** Currentepisodeonsetdate */
+            currentEpisodeOnsetDate?: string | null;
+            /** Dhiresponsepublicid */
+            dhiResponsePublicId?: string | null;
+            /** Episodeduration */
+            episodeDuration: string;
+            /** Firstepisodeonsetdate */
+            firstEpisodeOnsetDate?: string | null;
+            /** Migrainefeatures */
+            migraineFeatures?: string[];
+            /** Neurosymptoms */
+            neuroSymptoms?: string[];
+            /** Performedat */
+            performedAt?: string | null;
+            /** Timingpattern */
+            timingPattern: string;
+            /** Triggers */
+            triggers: string[];
+            /** Version */
+            version: number;
         };
         /** VocalFoldLesionRead */
         VocalFoldLesionRead: {
@@ -16581,6 +16802,44 @@ export interface operations {
             };
         };
     };
+    list_vestibular_assessments_api_v1_patients__patient_id__vestibular_assessments_get: {
+        parameters: {
+            query?: {
+                encounter_id?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: {
+                "X-Clinic-Id"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageSchema_VestibularAssessmentRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_permissions_api_v1_permissions_get: {
         parameters: {
             query?: never;
@@ -19024,6 +19283,115 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["UserRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_vestibular_assessment_api_v1_vestibular_assessments_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Clinic-Id"?: string | null;
+                "Accept-Language"?: string | null;
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VestibularAssessmentCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VestibularAssessmentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_vestibular_assessment_api_v1_vestibular_assessments__assessment_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Clinic-Id"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                assessment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VestibularAssessmentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_vestibular_assessment_api_v1_vestibular_assessments__assessment_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Clinic-Id"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                assessment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VestibularAssessmentUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VestibularAssessmentRead"];
                 };
             };
             /** @description Validation Error */

@@ -42,6 +42,7 @@ const NAMESPACES = [
   'recalls',
   'questionnaires',
   'calculators',
+  'vestibular',
 ];
 
 /**
@@ -89,6 +90,7 @@ const DYNAMIC_NAMESPACES = new Set([
   'otology',
   'audiology',
   'calculators',
+  'vestibular',
 ]);
 
 function readJson(filePath) {

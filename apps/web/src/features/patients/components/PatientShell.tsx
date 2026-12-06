@@ -44,6 +44,7 @@ export function PatientShell({
   const laryngoscopyHref = `/patients/${patientId}/laryngoscopy`;
   const otologyHref = `/patients/${patientId}/otology`;
   const audiologyHref = `/patients/${patientId}/audiology`;
+  const vestibularHref = `/patients/${patientId}/vestibular`;
   const proceduresHref = `/patients/${patientId}/procedures`;
   const prescriptionsHref = `/patients/${patientId}/prescriptions`;
   const questionnairesHref = `/patients/${patientId}/questionnaires`;
@@ -187,6 +188,20 @@ export function PatientShell({
             {...testIdProps(testIds.patients.navAudiology)}
           >
             {t("nav.audiology")}
+          </Link>
+        ) : null}
+        {canConsultation ? (
+          <Link
+            href={vestibularHref}
+            className={cn(
+              "rounded-full px-3 py-1.5 text-sm font-medium",
+              pathname === vestibularHref
+                ? "bg-primary/10 text-primary"
+                : "text-muted-foreground hover:bg-muted",
+            )}
+            {...testIdProps(testIds.patients.navVestibular)}
+          >
+            {t("nav.vestibular")}
           </Link>
         ) : null}
         {canProcedureRead ? (

@@ -98,6 +98,10 @@ from ent.features.users.models import (
     UserInvitation,
     UserSession,
 )
+from ent.features.vestibular.models import (
+    VestibularAssessment,
+    VestibularRequestIdempotency,
+)
 from ent.jobs.models import JobRun
 
 __all__ = [
@@ -188,4 +192,6 @@ __all__ = [
     "UserSession",
     "ValueSet",
     "ValueSetMember",
+    "VestibularAssessment",
+    "VestibularRequestIdempotency",
 ]

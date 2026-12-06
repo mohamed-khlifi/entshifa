@@ -136,3 +136,8 @@ class ErrorCode(StrEnum):
     QUESTIONNAIRE_CONTACT_MISSING = "questionnaire.contact_missing"
     QUESTIONNAIRE_RESPONSE_NOT_FOUND = "questionnaire.response_not_found"
     QUESTIONNAIRE_IDEMPOTENCY_MISMATCH = "questionnaire.idempotency_mismatch"
+
+    VESTIBULAR_NOT_FOUND = "vestibular.not_found"
+    VESTIBULAR_VERSION_CONFLICT = "vestibular.version_conflict"
+    VESTIBULAR_IDEMPOTENCY_MISMATCH = "vestibular.idempotency_mismatch"
+    VESTIBULAR_INVALID_HISTORY = "vestibular.invalid_history"

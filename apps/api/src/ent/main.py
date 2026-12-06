@@ -42,6 +42,7 @@ from ent.features.recalls.router import router as recalls_router
 from ent.features.scheduling.router import router as scheduling_router
 from ent.features.terminology.router import router as terminology_router
 from ent.features.users.router import router as users_router
+from ent.features.vestibular.router import router as vestibular_router
 from ent.integrations.redis import close_redis
 from ent.jobs.wiring import wire_event_handlers
 from ent.settings import Settings, load_settings
@@ -105,4 +106,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(questionnaires_router)
     app.include_router(questionnaire_flow_router)
     app.include_router(questionnaire_public_router)
+    app.include_router(vestibular_router)
     return app
