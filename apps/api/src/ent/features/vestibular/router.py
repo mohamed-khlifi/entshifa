@@ -12,7 +12,10 @@ from ent.features.vestibular.dependencies import (
     get_content_locale,
     get_vestibular_service,
 )
-from ent.features.vestibular.schemas.exam import VestibularExamUpdate
+from ent.features.vestibular.schemas.exam import (
+    CanalPatternConfirm,
+    VestibularExamUpdate,
+)
 from ent.features.vestibular.schemas.requests import (
     VestibularAssessmentCreate,
     VestibularAssessmentUpdate,
@@ -106,6 +109,25 @@ async def update_vestibular_assessment(
     content_locale: str = Depends(get_content_locale),
 ) -> VestibularAssessmentRead:
     return await service.update_assessment(
+        user=user,
+        public_id=assessment_id,
+        body=body,
+        content_locale=content_locale,
+    )
+
+
+@router.post(
+    "/api/v1/vestibular-assessments/{assessment_id}/canal-pattern/confirm",
+    response_model=VestibularAssessmentRead,
+)
+async def confirm_vestibular_canal_pattern(
+    assessment_id: str,
+    body: CanalPatternConfirm,
+    user: CurrentUser = Depends(require(Permission.ENCOUNTER_WRITE)),
+    service: VestibularService = Depends(get_vestibular_service),
+    content_locale: str = Depends(get_content_locale),
+) -> VestibularAssessmentRead:
+    return await service.confirm_canal_pattern(
         user=user,
         public_id=assessment_id,
         body=body,

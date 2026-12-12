@@ -3215,6 +3215,155 @@
         "title": "CalculatorSpecRead",
         "type": "object"
       },
+      "CanalPatternConfirm": {
+        "properties": {
+          "confirmedPattern": {
+            "title": "Confirmedpattern",
+            "type": "string"
+          },
+          "version": {
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "confirmedPattern"
+        ],
+        "title": "CanalPatternConfirm",
+        "type": "object"
+      },
+      "CanalPatternFlagRead": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Detail",
+            "type": "object"
+          }
+        },
+        "required": [
+          "code",
+          "detail"
+        ],
+        "title": "CanalPatternFlagRead",
+        "type": "object"
+      },
+      "CanalPatternRead": {
+        "properties": {
+          "confirmedAt": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmedat"
+          },
+          "confirmedById": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmedbyid"
+          },
+          "confirmedPattern": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmedpattern"
+          },
+          "confirmedText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmedtext"
+          },
+          "engineVersion": {
+            "title": "Engineversion",
+            "type": "string"
+          },
+          "flags": {
+            "items": {
+              "$ref": "#/components/schemas/CanalPatternFlagRead"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "isOverridden": {
+            "title": "Isoverridden",
+            "type": "boolean"
+          },
+          "locale": {
+            "title": "Locale",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          },
+          "suggestedPattern": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestedpattern"
+          },
+          "suggestedText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggestedtext"
+          }
+        },
+        "required": [
+          "suggestedPattern",
+          "suggestedText",
+          "confirmedPattern",
+          "confirmedText",
+          "confirmedById",
+          "confirmedAt",
+          "isOverridden",
+          "locale",
+          "engineVersion",
+          "reference",
+          "flags"
+        ],
+        "title": "CanalPatternRead",
+        "type": "object"
+      },
       "CandidacyConfirm": {
         "properties": {
           "audiogramPublicId": {
@@ -25573,6 +25722,9 @@
             "title": "Auditorysymptoms",
             "type": "array"
           },
+          "canalPattern": {
+            "$ref": "#/components/schemas/CanalPatternRead"
+          },
           "cardiovascularHistory": {
             "items": {
               "type": "string"
@@ -25802,6 +25954,17 @@
             "title": "Publicid",
             "type": "string"
           },
+          "rollStrongerSide": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rollstrongerside"
+          },
           "rombergEyesClosed": {
             "anyOf": [
               {
@@ -25955,6 +26118,8 @@
           "fistulaTest",
           "orthostaticBp",
           "positionalTests",
+          "rollStrongerSide",
+          "canalPattern",
           "version",
           "createdAt",
           "updatedAt"
@@ -26222,6 +26387,17 @@
             },
             "title": "Positionaltests",
             "type": "array"
+          },
+          "rollStrongerSide": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rollstrongerside"
           },
           "rombergEyesClosed": {
             "anyOf": [
@@ -46621,6 +46797,95 @@
           }
         ],
         "summary": "Update Vestibular Assessment",
+        "tags": [
+          "vestibular"
+        ]
+      }
+    },
+    "/api/v1/vestibular-assessments/{assessment_id}/canal-pattern/confirm": {
+      "post": {
+        "operationId": "confirm_vestibular_canal_pattern_api_v1_vestibular_assessments__assessment_id__canal_pattern_confirm_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assessment_id",
+            "required": true,
+            "schema": {
+              "title": "Assessment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Clinic-Id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Clinic-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CanalPatternConfirm"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VestibularAssessmentRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Confirm Vestibular Canal Pattern",
         "tags": [
           "vestibular"
         ]

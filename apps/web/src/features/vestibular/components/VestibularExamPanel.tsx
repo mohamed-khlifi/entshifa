@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { CanalPatternCard } from "@/features/vestibular/components/CanalPatternCard";
 import { useUpdateVestibularExam } from "@/features/vestibular/hooks/use-vestibular";
 import { ApiError } from "@/lib/api/errors";
 import type { VestibularAssessmentRead } from "@/lib/api/generated";
@@ -14,7 +15,12 @@ import { testIdProps, testIds } from "@/lib/test/test-id";
 const HIT = ["no_saccade", "overt", "covert"] as const;
 const PRESENT = ["absent", "present"] as const;
 const DIRECTIONS = ["horizontal", "vertical", "torsional", "mixed"] as const;
-
+const POSITIONAL_DIRECTIONS = [
+  "upbeating_torsional",
+  "downbeating",
+  "horizontal_geotropic",
+  "horizontal_apogeotropic",
+] as const;
 type PositionalDraft = {
   test: "dix_hallpike" | "roll";
   sideTested: "right" | "left";
@@ -66,6 +72,9 @@ export function VestibularExamPanel({
   const [rows, setRows] = useState<PositionalDraft[]>(() =>
     seedRows(assessment),
   );
+  const [rollStrongerSide, setRollStrongerSide] = useState(
+    assessment.rollStrongerSide ?? "",
+  );
   const [conflict, setConflict] = useState(false);
 
   useEffect(() => {
@@ -76,6 +85,7 @@ export function VestibularExamPanel({
     setDirection(assessment.spontaneousNystagmusDirection ?? "");
     setNeck(assessment.dixHallpikeNeckContraindication === true);
     setRows(seedRows(assessment));
+    setRollStrongerSide(assessment.rollStrongerSide ?? "");
     setConflict(false);
   }, [assessment]);
 
@@ -187,7 +197,8 @@ export function VestibularExamPanel({
               className="mt-3 grid gap-2"
             >
               <p className="text-sm">
-                {row.test} {row.sideTested}
+                {t(`positional.tests.${row.test}`)} —{" "}
+                {t(`options.laterality.${row.sideTested}`)}
               </p>
               <label className="flex items-center gap-2 text-sm">
                 <input
@@ -237,9 +248,89 @@ export function VestibularExamPanel({
                   }
                 />
               </label>
+              <label className="space-y-1 text-sm">
+                {t("positional.direction")}
+                <select
+                  className="flex h-10 w-full rounded-lg border border-input bg-card px-2 text-sm"
+                  value={row.direction}
+                  onChange={(event) =>
+                    setRows((current) =>
+                      current.map((item, itemIndex) =>
+                        itemIndex === index
+                          ? { ...item, direction: event.target.value }
+                          : item,
+                      ),
+                    )
+                  }
+                  {...testIdProps(testIds.vestibular.positionalDirection)}
+                >
+                  <option value="" />
+                  {POSITIONAL_DIRECTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {t(`positional.directions.${option}`)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={row.fatigable}
+                  onChange={(event) =>
+                    setRows((current) =>
+                      current.map((item, itemIndex) =>
+                        itemIndex === index
+                          ? { ...item, fatigable: event.target.checked }
+                          : item,
+                      ),
+                    )
+                  }
+                />
+                {t("positional.fatigable")}
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={row.reversalOnSitting}
+                  onChange={(event) =>
+                    setRows((current) =>
+                      current.map((item, itemIndex) =>
+                        itemIndex === index
+                          ? {
+                              ...item,
+                              reversalOnSitting: event.target.checked,
+                            }
+                          : item,
+                      ),
+                    )
+                  }
+                />
+                {t("positional.reversal")}
+              </label>
             </div>
           ))}
+          <label className="mt-3 block space-y-1 text-sm">
+            {t("positional.rollStrongerSide")}
+            <select
+              className="flex h-10 w-full rounded-lg border border-input bg-card px-2 text-sm"
+              value={rollStrongerSide}
+              onChange={(event) => setRollStrongerSide(event.target.value)}
+              {...testIdProps(testIds.vestibular.rollStrongerSide)}
+            >
+              <option value="" />
+              <option value="right">{t("options.laterality.right")}</option>
+              <option value="left">{t("options.laterality.left")}</option>
+              <option value="equal">
+                {t("positional.strongerSide.equal")}
+              </option>
+            </select>
+          </label>
         </div>
+        <CanalPatternCard
+          patientId={patientId}
+          assessment={assessment}
+          onConflict={() => setConflict(true)}
+        />
         <Button
           type="button"
           disabled={save.isPending}
@@ -256,6 +347,7 @@ export function VestibularExamPanel({
                   spontaneousNystagmusPresent: spontaneous || null,
                   spontaneousNystagmusDirection: direction || null,
                   dixHallpikeNeckContraindication: neck,
+                  rollStrongerSide: rollStrongerSide || null,
                   positionalTests: rows
                     .filter((row) => row.nystagmusPresent || row.latencyS)
                     .map((row) => ({

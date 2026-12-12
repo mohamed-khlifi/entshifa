@@ -3313,6 +3313,23 @@ export interface paths {
         patch: operations["update_vestibular_assessment_api_v1_vestibular_assessments__assessment_id__patch"];
         trace?: never;
     };
+    "/api/v1/vestibular-assessments/{assessment_id}/canal-pattern/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm Vestibular Canal Pattern */
+        post: operations["confirm_vestibular_canal_pattern_api_v1_vestibular_assessments__assessment_id__canal_pattern_confirm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/vestibular-assessments/{assessment_id}/exam": {
         parameters: {
             query?: never;
@@ -4265,6 +4282,47 @@ export interface components {
             unit: string | null;
             /** Version */
             version: string;
+        };
+        /** CanalPatternConfirm */
+        CanalPatternConfirm: {
+            /** Confirmedpattern */
+            confirmedPattern: string;
+            /** Version */
+            version: number;
+        };
+        /** CanalPatternFlagRead */
+        CanalPatternFlagRead: {
+            /** Code */
+            code: string;
+            /** Detail */
+            detail: {
+                [key: string]: string;
+            };
+        };
+        /** CanalPatternRead */
+        CanalPatternRead: {
+            /** Confirmedat */
+            confirmedAt: string | null;
+            /** Confirmedbyid */
+            confirmedById: string | null;
+            /** Confirmedpattern */
+            confirmedPattern: string | null;
+            /** Confirmedtext */
+            confirmedText: string | null;
+            /** Engineversion */
+            engineVersion: string;
+            /** Flags */
+            flags: components["schemas"]["CanalPatternFlagRead"][];
+            /** Isoverridden */
+            isOverridden: boolean;
+            /** Locale */
+            locale: string;
+            /** Reference */
+            reference: string;
+            /** Suggestedpattern */
+            suggestedPattern: string | null;
+            /** Suggestedtext */
+            suggestedText: string | null;
         };
         /** CandidacyConfirm */
         CandidacyConfirm: {
@@ -10471,6 +10529,7 @@ export interface components {
             associatedFeatures: string[];
             /** Auditorysymptoms */
             auditorySymptoms: components["schemas"]["AuditorySymptomWrite"][];
+            canalPattern: components["schemas"]["CanalPatternRead"];
             /** Cardiovascularhistory */
             cardiovascularHistory: string[];
             /** Cerebellarsigns */
@@ -10530,6 +10589,8 @@ export interface components {
             positionalTests: components["schemas"]["PositionalTestRead"][];
             /** Publicid */
             publicId: string;
+            /** Rollstrongerside */
+            rollStrongerSide: string | null;
             /** Rombergeyesclosed */
             rombergEyesClosed: string | null;
             /** Rombergeyesopen */
@@ -10617,6 +10678,8 @@ export interface components {
             orthostaticBp?: components["schemas"]["OrthostaticBpWrite"] | null;
             /** Positionaltests */
             positionalTests?: components["schemas"]["PositionalTestWrite"][];
+            /** Rollstrongerside */
+            rollStrongerSide?: string | null;
             /** Rombergeyesclosed */
             rombergEyesClosed?: string | null;
             /** Rombergeyesopen */
@@ -19576,6 +19639,44 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["VestibularAssessmentUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VestibularAssessmentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_vestibular_canal_pattern_api_v1_vestibular_assessments__assessment_id__canal_pattern_confirm_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Clinic-Id"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                assessment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CanalPatternConfirm"];
             };
         };
         responses: {

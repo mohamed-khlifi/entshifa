@@ -28,6 +28,10 @@ vi.mock("../hooks/use-vestibular", () => ({
     mutateAsync: vi.fn(),
     isPending: false,
   }),
+  useConfirmCanalPattern: () => ({
+    mutateAsync: vi.fn(),
+    isPending: false,
+  }),
 }));
 
 describe("VestibularWorkspace", () => {

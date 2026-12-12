@@ -8,10 +8,12 @@ import {
   createVestibularAssessment,
   fetchVestibularAssessment,
   fetchVestibularAssessments,
+  confirmCanalPattern,
   updateVestibularAssessment,
   updateVestibularExam,
 } from "@/features/vestibular/api/vestibular.api";
 import type {
+  CanalPatternConfirm,
   VestibularAssessmentCreate,
   VestibularAssessmentUpdate,
   VestibularExamUpdate,
@@ -88,6 +90,32 @@ export function useUpdateVestibularAssessment(patientId: string) {
       assessmentId: string;
       body: VestibularAssessmentUpdate;
     }) => updateVestibularAssessment(assessmentId, body),
+    onSuccess: async (data, variables) => {
+      client.setQueryData(
+        queryKeys.vestibular.detail(variables.assessmentId),
+        data,
+      );
+      await client.invalidateQueries({
+        queryKey: queryKeys.vestibular.patient(patientId),
+      });
+      toast.success(t("state.saved"));
+    },
+    onError,
+  });
+}
+
+export function useConfirmCanalPattern(patientId: string) {
+  const client = useQueryClient();
+  const t = useTranslations("vestibular");
+  const onError = useVestibularErrorToast();
+  return useMutation({
+    mutationFn: ({
+      assessmentId,
+      body,
+    }: {
+      assessmentId: string;
+      body: CanalPatternConfirm;
+    }) => confirmCanalPattern(assessmentId, body),
     onSuccess: async (data, variables) => {
       client.setQueryData(
         queryKeys.vestibular.detail(variables.assessmentId),

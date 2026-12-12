@@ -34,7 +34,7 @@ fatigability and reversal.
 
 ---
 
-## - [ ] P6-03 Canal pattern engine
+## - [x] P6-03 Canal pattern engine
 
 From the positional test results, name the canal pattern the findings match
 ("consistent with right posterior canal"), which the doctor confirms or

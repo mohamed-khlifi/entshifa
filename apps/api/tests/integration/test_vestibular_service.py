@@ -150,3 +150,71 @@ async def test_create_list_and_version_conflict() -> None:
         assert "Head impulse right" in hints
         assert "central" not in hints.casefold()
         assert exam.json()["positionalTests"][0]["latencyS"] == 5
+        canal = exam.json()["canalPattern"]
+        assert canal["suggestedPattern"] == "posterior_right"
+        assert "Pattern consistent with right posterior canal" in (
+            canal["suggestedText"] or ""
+        )
+        assert canal["confirmedPattern"] is None
+
+        confirm = await client.post(
+            f"/api/v1/vestibular-assessments/{assessment_id}/canal-pattern/confirm",
+            headers=headers,
+            json={
+                "version": exam.json()["version"],
+                "confirmedPattern": "posterior_right",
+            },
+        )
+        assert confirm.status_code == 200, confirm.text
+        assert confirm.json()["canalPattern"]["confirmedPattern"] == "posterior_right"
+        assert confirm.json()["canalPattern"]["isOverridden"] is False
+
+        override = await client.post(
+            f"/api/v1/vestibular-assessments/{assessment_id}/canal-pattern/confirm",
+            headers=headers,
+            json={
+                "version": confirm.json()["version"],
+                "confirmedPattern": "indeterminate",
+            },
+        )
+        assert override.status_code == 200, override.text
+        assert override.json()["canalPattern"]["isOverridden"] is True
+
+        exam_version = override.json()["version"]
+        reshaped = await client.patch(
+            f"/api/v1/vestibular-assessments/{assessment_id}/exam",
+            headers=headers,
+            json={
+                "version": exam_version,
+                "hitRight": "overt",
+                "hitLeft": "no_saccade",
+                "skew": "absent",
+                "spontaneousNystagmusPresent": "present",
+                "spontaneousNystagmusDirection": "horizontal",
+                "positionalTests": [
+                    {
+                        "test": "dix_hallpike",
+                        "sideTested": "left",
+                        "nystagmusPresent": True,
+                        "direction": "upbeating_torsional",
+                        "latencyS": 4,
+                        "durationS": 18,
+                        "fatigable": True,
+                        "reversalOnSitting": False,
+                    }
+                ],
+            },
+        )
+        assert reshaped.status_code == 200, reshaped.text
+        assert reshaped.json()["canalPattern"]["suggestedPattern"] == "posterior_left"
+        assert reshaped.json()["canalPattern"]["confirmedPattern"] is None
+
+        invalid_pattern = await client.post(
+            f"/api/v1/vestibular-assessments/{assessment_id}/canal-pattern/confirm",
+            headers=headers,
+            json={
+                "version": reshaped.json()["version"],
+                "confirmedPattern": "not_a_pattern",
+            },
+        )
+        assert invalid_pattern.status_code == 422

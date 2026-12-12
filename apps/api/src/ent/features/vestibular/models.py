@@ -22,6 +22,7 @@ from ent.core.db.mixins import ClinicalRecordMixin, SurrogatePkMixin, TimestampM
 from ent.core.db.mysql_types import datetime6, mysql_json, unsigned_bigint
 from ent.core.db.types import ULIDType
 from ent.features.vestibular.constants import (
+    CANAL_PATTERNS,
     CHARACTERS,
     EPISODE_DURATIONS,
     FISTULA,
@@ -35,6 +36,7 @@ from ent.features.vestibular.constants import (
     POSITIONAL_SYMPTOMS,
     POSITIONAL_TESTS,
     PRESENT_ABSENT,
+    ROLL_STRONGER_SIDES,
     SKEW,
     TIMING_PATTERNS,
 )
@@ -118,6 +120,18 @@ class VestibularAssessment(ClinicalRecordMixin, Base):
         CheckConstraint(
             _in_or_null("fistula_test", FISTULA),
             name="ck_vestibular_assessment__fistula",
+        ),
+        CheckConstraint(
+            _in_or_null("roll_stronger_side", ROLL_STRONGER_SIDES),
+            name="ck_vestibular_assessment__roll_stronger",
+        ),
+        CheckConstraint(
+            _in_or_null("suggested_pattern", CANAL_PATTERNS),
+            name="ck_vestibular_assessment__suggested_pattern",
+        ),
+        CheckConstraint(
+            _in_or_null("confirmed_pattern", CANAL_PATTERNS),
+            name="ck_vestibular_assessment__confirmed_pattern",
         ),
     )
 
@@ -209,6 +223,18 @@ class VestibularAssessment(ClinicalRecordMixin, Base):
     fistula_test: Mapped[str | None] = mapped_column(String(20), nullable=True)
     orthostatic_bp: Mapped[dict[str, Any] | None] = mapped_column(
         mysql_json(),
+        nullable=True,
+    )
+    roll_stronger_side: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    suggested_pattern: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    confirmed_pattern: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    pattern_confirmed_by_id: Mapped[int | None] = mapped_column(
+        unsigned_bigint(),
+        ForeignKey("user.id", ondelete="RESTRICT", onupdate="RESTRICT"),
+        nullable=True,
+    )
+    pattern_confirmed_at: Mapped[datetime | None] = mapped_column(
+        datetime6(),
         nullable=True,
     )
 

@@ -129,7 +129,56 @@
     "duration": "Duration (s)",
     "nystagmus": "Nystagmus present",
     "fatigable": "Fatigable",
-    "reversal": "Reversal on sitting"
+    "reversal": "Reversal on sitting",
+    "direction": "Nystagmus direction",
+    "rollStrongerSide": "Supine roll: stronger nystagmus when ear down",
+    "tests": {
+      "dix_hallpike": "Dix-Hallpike",
+      "roll": "Supine roll",
+      "side_lying": "Side-lying"
+    },
+    "directions": {
+      "upbeating_torsional": "Upbeating torsional",
+      "downbeating": "Downbeating",
+      "horizontal_geotropic": "Horizontal geotropic",
+      "horizontal_apogeotropic": "Horizontal apogeotropic"
+    },
+    "strongerSide": {
+      "equal": "Equal on both sides"
+    }
+  },
+  "canalPattern": {
+    "title": "Canal pattern (for clinician review)",
+    "suggested": "Suggested pattern",
+    "confirmed": "Confirmed pattern",
+    "overridden": "Clinician override",
+    "confirmSuggested": "Confirm suggested pattern",
+    "override": "Override pattern",
+    "selectPattern": "Select pattern",
+    "submitOverride": "Save override",
+    "flagsTitle": "Clinical notes",
+    "flags": {
+      "duration_over_60s": "Positional nystagmus lasted longer than 60 seconds",
+      "non_fatigable": "Nystagmus was not fatigable",
+      "downbeating_central_correlation": "Downbeating positional nystagmus may warrant further review",
+      "stronger_side_not_specified": "Roll-test lateralization not documented"
+    },
+    "patterns": {
+      "no_positional_tests": "No positional tests recorded",
+      "no_positional_nystagmus": "Positional tests without evoked nystagmus",
+      "posterior_right": "Pattern consistent with right posterior canal",
+      "posterior_left": "Pattern consistent with left posterior canal",
+      "posterior_bilateral": "Pattern consistent with bilateral posterior canals",
+      "horizontal_geotropic_right": "Pattern consistent with right horizontal canal (geotropic)",
+      "horizontal_geotropic_left": "Pattern consistent with left horizontal canal (geotropic)",
+      "horizontal_geotropic_indeterminate": "Pattern consistent with horizontal canal geotropic (side unclear)",
+      "horizontal_apogeotropic_right": "Pattern consistent with right horizontal canal (apogeotropic)",
+      "horizontal_apogeotropic_left": "Pattern consistent with left horizontal canal (apogeotropic)",
+      "horizontal_apogeotropic_indeterminate": "Pattern consistent with horizontal canal apogeotropic (side unclear)",
+      "anterior_downbeating": "Pattern consistent with downbeating positional nystagmus",
+      "multicanal": "Pattern consistent with more than one canal plane",
+      "indeterminate": "Positional findings do not match a single canal pattern"
+    }
   },
   "title": "Vertigo history",
   "validation": {

@@ -786,6 +786,20 @@ export const testIds = {
     hitRight: testId("vestibular", "hit-right"),
     skew: testId("vestibular", "skew"),
     positional: testId("vestibular", "positional"),
+    positionalDirection: testId("vestibular", "positional-direction"),
+    rollStrongerSide: testId("vestibular", "roll-stronger-side"),
+    canalPattern: testId("vestibular", "canal-pattern"),
+    canalPatternSuggested: testId("vestibular", "canal-pattern-suggested"),
+    canalPatternConfirmed: testId("vestibular", "canal-pattern-confirmed"),
+    canalPatternConfirm: testId("vestibular", "canal-pattern-confirm"),
+    canalPatternOverrideSelect: testId(
+      "vestibular",
+      "canal-pattern-override-select",
+    ),
+    canalPatternOverrideSubmit: testId(
+      "vestibular",
+      "canal-pattern-override-submit",
+    ),
   },
 } as const;
 

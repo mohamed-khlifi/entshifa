@@ -129,7 +129,56 @@
     "duration": "Durée (s)",
     "nystagmus": "Nystagmus présent",
     "fatigable": "Fatigable",
-    "reversal": "Inversion au redressement"
+    "reversal": "Inversion au redressement",
+    "direction": "Direction du nystagmus",
+    "rollStrongerSide": "Rotation couchée : nystagmus plus fort oreille en bas",
+    "tests": {
+      "dix_hallpike": "Dix-Hallpike",
+      "roll": "Rotation couchée",
+      "side_lying": "Décubitus latéral"
+    },
+    "directions": {
+      "upbeating_torsional": "Vertical battant vers le haut et torsionnel",
+      "downbeating": "Battant vers le bas",
+      "horizontal_geotropic": "Horizontal géotrope",
+      "horizontal_apogeotropic": "Horizontal apogéotrope"
+    },
+    "strongerSide": {
+      "equal": "Égal des deux côtés"
+    }
+  },
+  "canalPattern": {
+    "title": "Profil canalaire (relecture clinicien)",
+    "suggested": "Profil suggéré",
+    "confirmed": "Profil confirmé",
+    "overridden": "Correction clinicien",
+    "confirmSuggested": "Confirmer le profil suggéré",
+    "override": "Corriger le profil",
+    "selectPattern": "Choisir un profil",
+    "submitOverride": "Enregistrer la correction",
+    "flagsTitle": "Notes cliniques",
+    "flags": {
+      "duration_over_60s": "Nystagmus positionnel supérieur à 60 secondes",
+      "non_fatigable": "Nystagmus non fatigable",
+      "downbeating_central_correlation": "Nystagmus positionnel battant vers le bas : relecture conseillée",
+      "stronger_side_not_specified": "Latéralisation au roll non documentée"
+    },
+    "patterns": {
+      "no_positional_tests": "Aucun test positionnel consigné",
+      "no_positional_nystagmus": "Tests positionnels sans nystagmus provoqué",
+      "posterior_right": "Profil compatible avec canal postérieur droit",
+      "posterior_left": "Profil compatible avec canal postérieur gauche",
+      "posterior_bilateral": "Profil compatible avec canaux postérieurs bilatéraux",
+      "horizontal_geotropic_right": "Profil compatible avec canal horizontal droit (géotrope)",
+      "horizontal_geotropic_left": "Profil compatible avec canal horizontal gauche (géotrope)",
+      "horizontal_geotropic_indeterminate": "Profil compatible avec canal horizontal géotrope (côté indéterminé)",
+      "horizontal_apogeotropic_right": "Profil compatible avec canal horizontal droit (apogéotrope)",
+      "horizontal_apogeotropic_left": "Profil compatible avec canal horizontal gauche (apogéotrope)",
+      "horizontal_apogeotropic_indeterminate": "Profil compatible avec canal horizontal apogéotrope (côté indéterminé)",
+      "anterior_downbeating": "Profil compatible avec nystagmus positionnel battant vers le bas",
+      "multicanal": "Profil compatible avec plusieurs plans canalaires",
+      "indeterminate": "Les résultats positionnels ne correspondent pas à un seul profil"
+    }
   },
   "title": "Vertigo history",
   "validation": {

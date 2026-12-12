@@ -8,6 +8,16 @@ from typing import Any
 from ent.core.repository.pagination import Page
 from ent.core.schemas.base import PageMeta, PageSchema, PaginationParams
 from ent.core.schemas.common import Laterality
+from ent.engines.vestibular.canal_pattern import REFERENCE as CANAL_PATTERN_REFERENCE
+from ent.engines.vestibular.canal_pattern import (
+    VERSION as CANAL_PATTERN_VERSION,
+)
+from ent.engines.vestibular.canal_pattern import (
+    CanalPatternInput,
+    PositionalFindingInput,
+    format_canal_pattern,
+    match_canal_pattern,
+)
 from ent.engines.vestibular.hints import VERSION as HINTS_VERSION
 from ent.engines.vestibular.hints import HintsDisplayInput
 from ent.engines.vestibular.summary import VERSION as SUMMARY_VERSION
@@ -15,6 +25,8 @@ from ent.engines.vestibular.types import VertigoHistorySummaryInput
 from ent.features.questionnaires.models import QuestionnaireResponse
 from ent.features.vestibular.models import PositionalTest, VestibularAssessment
 from ent.features.vestibular.schemas.responses import (
+    CanalPatternFlagRead,
+    CanalPatternRead,
     DhiSummaryRead,
     GazeNystagmusRead,
     HintsDisplayRead,
@@ -107,6 +119,7 @@ def to_assessment_read(
     dhi: DhiSummaryRead | None,
     hints: HintsDisplayRead,
     positional_tests: list[PositionalTestRead],
+    canal_pattern: CanalPatternRead,
 ) -> VestibularAssessmentRead:
     return VestibularAssessmentRead(
         public_id=row.public_id,
@@ -149,6 +162,8 @@ def to_assessment_read(
         fistula_test=row.fistula_test,
         orthostatic_bp=_orthostatic(row.orthostatic_bp),
         positional_tests=positional_tests,
+        roll_stronger_side=row.roll_stronger_side,
+        canal_pattern=canal_pattern,
         version=row.version,
         created_at=row.created_at,
         updated_at=row.updated_at,
@@ -202,6 +217,91 @@ def hints_read(result: Any, *, locale: str) -> HintsDisplayRead:
         locale=locale,
         engine_version=HINTS_VERSION,
     )
+
+
+def canal_pattern_input_from_rows(
+    rows: list[PositionalTest],
+    *,
+    roll_stronger_side: str | None,
+) -> CanalPatternInput:
+    findings = tuple(
+        PositionalFindingInput(
+            test=row.test,
+            side_tested=row.side_tested,
+            nystagmus_present=row.nystagmus_present,
+            direction=row.direction,
+            latency_s=row.latency_s,
+            duration_s=row.duration_s,
+            fatigable=row.fatigable,
+            reversal_on_sitting=row.reversal_on_sitting,
+        )
+        for row in rows
+    )
+    return CanalPatternInput(
+        findings=findings,
+        roll_stronger_side=roll_stronger_side,
+    )
+
+
+def canal_pattern_read(
+    row: VestibularAssessment,
+    *,
+    positional: list[PositionalTest],
+    locale: str,
+    confirmed_by_public_id: str | None,
+) -> CanalPatternRead:
+    if row.suggested_pattern is None and not positional:
+        return CanalPatternRead(
+            suggested_pattern=None,
+            suggested_text=None,
+            confirmed_pattern=row.confirmed_pattern,
+            confirmed_text=(
+                format_canal_pattern(row.confirmed_pattern, locale=locale)
+                if row.confirmed_pattern
+                else None
+            ),
+            confirmed_by_id=confirmed_by_public_id,
+            confirmed_at=row.pattern_confirmed_at,
+            is_overridden=_is_pattern_overridden(row),
+            locale=locale,
+            engine_version=CANAL_PATTERN_VERSION,
+            reference=CANAL_PATTERN_REFERENCE,
+            flags=[],
+        )
+    pattern_input = canal_pattern_input_from_rows(
+        positional,
+        roll_stronger_side=row.roll_stronger_side,
+    )
+    result = match_canal_pattern(pattern_input, locale=locale)
+    suggested_code = row.suggested_pattern or result.value
+    suggested_text = format_canal_pattern(suggested_code, locale=locale)
+    confirmed_text = (
+        format_canal_pattern(row.confirmed_pattern, locale=locale)
+        if row.confirmed_pattern
+        else None
+    )
+    return CanalPatternRead(
+        suggested_pattern=suggested_code,
+        suggested_text=suggested_text,
+        confirmed_pattern=row.confirmed_pattern,
+        confirmed_text=confirmed_text,
+        confirmed_by_id=confirmed_by_public_id,
+        confirmed_at=row.pattern_confirmed_at,
+        is_overridden=_is_pattern_overridden(row),
+        locale=locale,
+        engine_version=CANAL_PATTERN_VERSION,
+        reference=CANAL_PATTERN_REFERENCE,
+        flags=[
+            CanalPatternFlagRead(code=flag.code, detail=dict(flag.detail))
+            for flag in result.flags
+        ],
+    )
+
+
+def _is_pattern_overridden(row: VestibularAssessment) -> bool:
+    if row.confirmed_pattern is None or row.suggested_pattern is None:
+        return False
+    return row.confirmed_pattern != row.suggested_pattern
 
 
 def positional_read(row: PositionalTest) -> PositionalTestRead:

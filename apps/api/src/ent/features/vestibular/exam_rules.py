@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from ent.features.vestibular.constants import (
     BEATING_DIRECTIONS,
+    CANAL_PATTERNS,
     CEREBELLAR_SIGNS,
     FISTULA,
     FIXATION_REMOVED,
@@ -17,13 +18,17 @@ from ent.features.vestibular.constants import (
     POSITIONAL_SYMPTOMS,
     POSITIONAL_TESTS,
     PRESENT_ABSENT,
+    ROLL_STRONGER_SIDES,
     ROMBERG,
     SKEW,
     STEPPING,
     TANDEM_GAIT,
 )
 from ent.features.vestibular.exceptions import VestibularInvalidHistoryError
-from ent.features.vestibular.schemas.exam import VestibularExamUpdate
+from ent.features.vestibular.schemas.exam import (
+    CanalPatternConfirm,
+    VestibularExamUpdate,
+)
 
 
 def _member(value: str | None, allowed: tuple[str, ...], reason: str) -> None:
@@ -76,3 +81,9 @@ def validate_exam_payload(body: VestibularExamUpdate) -> None:
         seen_positional.add(key)
         _member(item.direction, POSITIONAL_DIRECTIONS, "positional_direction")
         _member(item.symptoms, POSITIONAL_SYMPTOMS, "positional_symptoms")
+    _member(body.roll_stronger_side, ROLL_STRONGER_SIDES, "roll_stronger_side")
+
+
+def validate_canal_pattern_confirm(body: CanalPatternConfirm) -> None:
+    if body.confirmed_pattern not in CANAL_PATTERNS:
+        raise VestibularInvalidHistoryError(reason="canal_pattern")

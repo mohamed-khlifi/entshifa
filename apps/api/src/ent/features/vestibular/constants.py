@@ -95,3 +95,22 @@ POSITIONAL_DIRECTIONS = (
     "horizontal_apogeotropic",
 )
 POSITIONAL_SYMPTOMS = ("none", "vertigo", "nausea")
+
+ROLL_STRONGER_SIDES = ("right", "left", "equal")
+
+CANAL_PATTERNS = (
+    "no_positional_tests",
+    "no_positional_nystagmus",
+    "posterior_right",
+    "posterior_left",
+    "posterior_bilateral",
+    "horizontal_geotropic_right",
+    "horizontal_geotropic_left",
+    "horizontal_geotropic_indeterminate",
+    "horizontal_apogeotropic_right",
+    "horizontal_apogeotropic_left",
+    "horizontal_apogeotropic_indeterminate",
+    "anterior_downbeating",
+    "multicanal",
+    "indeterminate",
+)

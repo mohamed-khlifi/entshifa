@@ -60,6 +60,25 @@ class HintsDisplayRead(CamelModel):
     engine_version: str
 
 
+class CanalPatternFlagRead(CamelModel):
+    code: str
+    detail: dict[str, str]
+
+
+class CanalPatternRead(CamelModel):
+    suggested_pattern: str | None
+    suggested_text: str | None
+    confirmed_pattern: str | None
+    confirmed_text: str | None
+    confirmed_by_id: str | None
+    confirmed_at: datetime | None
+    is_overridden: bool
+    locale: str
+    engine_version: str
+    reference: str
+    flags: list[CanalPatternFlagRead]
+
+
 class VestibularAssessmentRead(CamelModel):
     public_id: str
     patient_id: str
@@ -101,6 +120,8 @@ class VestibularAssessmentRead(CamelModel):
     fistula_test: str | None
     orthostatic_bp: OrthostaticBpRead | None
     positional_tests: list[PositionalTestRead]
+    roll_stronger_side: str | None
+    canal_pattern: CanalPatternRead
     version: int
     created_at: datetime
     updated_at: datetime

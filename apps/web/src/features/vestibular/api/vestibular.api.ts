@@ -4,6 +4,7 @@ import type {
   VestibularAssessmentCreate,
   VestibularAssessmentRead,
   VestibularAssessmentUpdate,
+  CanalPatternConfirm,
   VestibularExamUpdate,
 } from "@/lib/api/generated";
 
@@ -41,6 +42,20 @@ export async function createVestibularAssessment(
     },
     body: JSON.stringify(body),
   });
+}
+
+export async function confirmCanalPattern(
+  assessmentId: string,
+  body: CanalPatternConfirm,
+): Promise<VestibularAssessmentRead> {
+  return apiFetch<VestibularAssessmentRead>(
+    `/api/v1/vestibular-assessments/${encodeURIComponent(assessmentId)}/canal-pattern/confirm`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    },
+  );
 }
 
 export async function updateVestibularExam(

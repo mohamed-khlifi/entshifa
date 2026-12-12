@@ -129,7 +129,56 @@
     "duration": "المدة (ث)",
     "nystagmus": "رأرأة موجودة",
     "fatigable": "قابلة للتعب",
-    "reversal": "انعكاس عند الجلوس"
+    "reversal": "انعكاس عند الجلوس",
+    "direction": "اتجاه الرأرأة",
+    "rollStrongerSide": "الدحرجة على الظهر: الرأرأة الأقوى عند الأذن السفلى",
+    "tests": {
+      "dix_hallpike": "Dix-Hallpike",
+      "roll": "الدحرجة على الظهر",
+      "side_lying": "الاستلقاء على الجانب"
+    },
+    "directions": {
+      "upbeating_torsional": "نحو الأعلى مع دورانية",
+      "downbeating": "نحو الأسفل",
+      "horizontal_geotropic": "أفقية جيوتروبيك",
+      "horizontal_apogeotropic": "أفقية أبوجيوتروبيك"
+    },
+    "strongerSide": {
+      "equal": "متساوٍ على الجانبين"
+    }
+  },
+  "canalPattern": {
+    "title": "نمط القناة (مراجعة الطبيب)",
+    "suggested": "النمط المقترح",
+    "confirmed": "النمط المؤكد",
+    "overridden": "تعديل الطبيب",
+    "confirmSuggested": "تأكيد النمط المقترح",
+    "override": "تعديل النمط",
+    "selectPattern": "اختر نمطاً",
+    "submitOverride": "حفظ التعديل",
+    "flagsTitle": "ملاحظات سريرية",
+    "flags": {
+      "duration_over_60s": "استمرت الرأرأة الوضعية أكثر من 60 ثانية",
+      "non_fatigable": "الرأرأة غير قابلة للتعب",
+      "downbeating_central_correlation": "رأرأة وضعية نحو الأسفل قد تستدعي مراجعة إضافية",
+      "stronger_side_not_specified": "لم يُوثَّق تحديد الجانب في اختبار الدحرجة"
+    },
+    "patterns": {
+      "no_positional_tests": "لا اختبارات وضعية مسجلة",
+      "no_positional_nystagmus": "اختبارات وضعية دون رأرأة محفزة",
+      "posterior_right": "نمط متوافق مع القناة الخلفية اليمنى",
+      "posterior_left": "نمط متوافق مع القناة الخلفية اليسرى",
+      "posterior_bilateral": "نمط متوافق مع القناتين الخلفيتين",
+      "horizontal_geotropic_right": "نمط متوافق مع القناة الأفقية اليمنى (جيوتروبيك)",
+      "horizontal_geotropic_left": "نمط متوافق مع القناة الأفقية اليسرى (جيوتروبيك)",
+      "horizontal_geotropic_indeterminate": "نمط متوافق مع القناة الأفقية جيوتروبيك (الجانب غير محدد)",
+      "horizontal_apogeotropic_right": "نمط متوافق مع القناة الأفقية اليمنى (أبوجيوتروبيك)",
+      "horizontal_apogeotropic_left": "نمط متوافق مع القناة الأفقية اليسرى (أبوجيوتروبيك)",
+      "horizontal_apogeotropic_indeterminate": "نمط متوافق مع القناة الأفقية أبوجيوتروبيك (الجانب غير محدد)",
+      "anterior_downbeating": "نمط متوافق مع رأرأة وضعية نحو الأسفل",
+      "multicanal": "نمط متوافق مع أكثر من مستوى قناة واحد",
+      "indeterminate": "النتائج الوضعية لا تطابق نمط قناة واحد"
+    }
   },
   "title": "Vertigo history",
   "validation": {

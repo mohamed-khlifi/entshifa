@@ -16,6 +16,7 @@ from ent.core.events.bus import get_event_bus
 from ent.core.schemas.base import PageSchema, PaginationParams
 from ent.core.security.principal import CurrentUser
 from ent.core.utils.ids import new_ulid
+from ent.engines.vestibular.canal_pattern import match_canal_pattern
 from ent.engines.vestibular.hints import build_hints_display
 from ent.engines.vestibular.summary import build_vertigo_summary
 from ent.features.encounters.repository import EncounterRepository
@@ -32,11 +33,15 @@ from ent.features.questionnaires.repository import (
 from ent.features.users.models import User
 from ent.features.vestibular.constants import CONTENT_LOCALES, DHI_INSTRUMENT_CODE
 from ent.features.vestibular.events import (
+    vestibular_canal_pattern_confirmed_event,
     vestibular_created_event,
     vestibular_exam_recorded_event,
     vestibular_updated_event,
 )
-from ent.features.vestibular.exam_rules import validate_exam_payload
+from ent.features.vestibular.exam_rules import (
+    validate_canal_pattern_confirm,
+    validate_exam_payload,
+)
 from ent.features.vestibular.exceptions import (
     VestibularAssessmentNotFoundError,
     VestibularIdempotencyMismatchError,
@@ -44,6 +49,8 @@ from ent.features.vestibular.exceptions import (
 )
 from ent.features.vestibular.mapping import (
     auditory_to_json,
+    canal_pattern_input_from_rows,
+    canal_pattern_read,
     dhi_summary,
     hints_input_from_row,
     hints_read,
@@ -64,7 +71,10 @@ from ent.features.vestibular.repository import (
     VestibularIdempotencyRepository,
 )
 from ent.features.vestibular.rules import validate_history_payload
-from ent.features.vestibular.schemas.exam import VestibularExamUpdate
+from ent.features.vestibular.schemas.exam import (
+    CanalPatternConfirm,
+    VestibularExamUpdate,
+)
 from ent.features.vestibular.schemas.requests import (
     VestibularAssessmentCreate,
     VestibularAssessmentUpdate,
@@ -273,9 +283,27 @@ class VestibularService:
             if body.orthostatic_bp is not None
             else None
         )
+        row.roll_stronger_side = body.roll_stronger_side
         row.version = row.version + 1
         row.updated_by_id = user.user_id
         await self._sync_positional(user, row, body)
+        await self._session.flush()
+        positional = await PositionalTestRepository(
+            self._session,
+            clinic_id=user.clinic_id,
+        ).list_for_assessment(int(row.id))
+        pattern_result = match_canal_pattern(
+            canal_pattern_input_from_rows(
+                positional,
+                roll_stronger_side=row.roll_stronger_side,
+            ),
+            locale=locale,
+        )
+        if row.suggested_pattern != pattern_result.value:
+            row.suggested_pattern = pattern_result.value
+            row.confirmed_pattern = None
+            row.pattern_confirmed_by_id = None
+            row.pattern_confirmed_at = None
         build_hints_display(hints_input_from_row(row), locale=locale)
         self._audit.record_write(
             action="update",
@@ -294,6 +322,50 @@ class VestibularService:
                     assessment_public_id=row.public_id,
                     patient_public_id=patient_row.public_id,
                     clinic_id=user.clinic_id,
+                ),
+            )
+        return await self._present(user, row.public_id, content_locale=locale)
+
+    async def confirm_canal_pattern(
+        self,
+        *,
+        user: CurrentUser,
+        public_id: str,
+        body: CanalPatternConfirm,
+        content_locale: str,
+    ) -> VestibularAssessmentRead:
+        self._bind(user)
+        locale = _locale(content_locale)
+        validate_canal_pattern_confirm(body)
+        row = await self._require(user, public_id)
+        if row.version != body.version:
+            raise VestibularVersionConflictError(
+                server_version=row.version,
+                client_version=body.version,
+            )
+        row.confirmed_pattern = body.confirmed_pattern
+        row.pattern_confirmed_by_id = user.user_id
+        row.pattern_confirmed_at = datetime.now(UTC).replace(tzinfo=None)
+        row.version = row.version + 1
+        row.updated_by_id = user.user_id
+        self._audit.record_write(
+            action="update",
+            entity=row,
+            clinic_id=user.clinic_id,
+            patient_id=row.patient_id,
+        )
+        await self._session.commit()
+        patient_row = await PatientRepository(
+            self._session,
+            clinic_id=user.clinic_id,
+        ).get(int(row.patient_id))
+        if patient_row is not None:
+            await get_event_bus().publish(
+                vestibular_canal_pattern_confirmed_event(
+                    assessment_public_id=row.public_id,
+                    patient_public_id=patient_row.public_id,
+                    clinic_id=user.clinic_id,
+                    confirmed_pattern=body.confirmed_pattern,
                 ),
             )
         return await self._present(user, row.public_id, content_locale=locale)
@@ -400,6 +472,17 @@ class VestibularService:
             hints_input_from_row(row),
             locale=content_locale,
         )
+        confirmed_by_public_id = None
+        if row.pattern_confirmed_by_id is not None:
+            confirmed_by_public_id = await self._user_public_id(
+                int(row.pattern_confirmed_by_id),
+            )
+        canal = canal_pattern_read(
+            row,
+            positional=positional,
+            locale=content_locale,
+            confirmed_by_public_id=confirmed_by_public_id,
+        )
         return to_assessment_read(
             row,
             patient_public_id=patient.public_id,
@@ -409,6 +492,7 @@ class VestibularService:
             dhi=dhi_summary(dhi_row),
             hints=hints_read(hints_result, locale=content_locale),
             positional_tests=[positional_read(item) for item in positional],
+            canal_pattern=canal,
         )
 
     async def _require(

@@ -54,3 +54,9 @@ class VestibularExamUpdate(CamelModel):
     fistula_test: str | None = None
     orthostatic_bp: OrthostaticBpWrite | None = None
     positional_tests: list[PositionalTestWrite] = Field(default_factory=list)
+    roll_stronger_side: str | None = None
+
+
+class CanalPatternConfirm(CamelModel):
+    version: int = Field(ge=1)
+    confirmed_pattern: str
