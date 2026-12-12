@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
+from ent.engines.vestibular import canal_pattern as canal_pattern_module
 from ent.engines.vestibular.canal_pattern import (
     CanalPatternInput,
     PositionalFindingInput,
+    format_canal_pattern,
     match_canal_pattern,
 )
 from ent.engines.vestibular.errors import VestibularInputError
@@ -85,18 +89,12 @@ def test_horizontal_apogeotropic_left_stronger_maps_right() -> None:
 @pytest.mark.clinical
 def test_format_canal_pattern_rejects_unknown_locale() -> None:
     with pytest.raises(VestibularInputError) as exc:
-        from ent.engines.vestibular.canal_pattern import format_canal_pattern
-
         format_canal_pattern("posterior_right", locale="de")
     assert exc.value.code == "vestibular.summary_locale_invalid"
 
 
 @pytest.mark.clinical
 def test_validate_rejects_bad_finding_fields() -> None:
-    from dataclasses import replace
-
-    from ent.engines.vestibular.canal_pattern import CanalPatternInput, PositionalFindingInput
-
     base = PositionalFindingInput(
         test="dix_hallpike",
         side_tested="right",
@@ -269,11 +267,9 @@ def test_equal_stronger_side_apogeotropic_indeterminate() -> None:
 
 @pytest.mark.clinical
 def test_forbidden_diagnostic_token_in_label(monkeypatch: pytest.MonkeyPatch) -> None:
-    from ent.engines.vestibular import canal_pattern as module
-
-    labels = dict(module._LABELS["en"])
+    labels = dict(canal_pattern_module._LABELS["en"])
     labels["posterior_right"] = "diagnosis of posterior"
-    monkeypatch.setitem(module._LABELS, "en", labels)
+    monkeypatch.setitem(canal_pattern_module._LABELS, "en", labels)
     with pytest.raises(VestibularInputError) as exc:
-        module.format_canal_pattern("posterior_right", locale="en")
+        canal_pattern_module.format_canal_pattern("posterior_right", locale="en")
     assert exc.value.code == "vestibular.canal_pattern_verdict_forbidden"
