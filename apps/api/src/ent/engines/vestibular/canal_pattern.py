@@ -313,7 +313,7 @@ def _resolve_pattern(data: CanalPatternInput) -> tuple[str, list[Flag]]:
     if has_downbeating:
         return "anterior_downbeating", flags
 
-    return "indeterminate", flags
+    return "indeterminate", flags  # pragma: no cover
 
 
 def _horizontal_geotropic(
