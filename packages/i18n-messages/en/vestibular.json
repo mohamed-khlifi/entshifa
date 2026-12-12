@@ -147,6 +147,47 @@
       "equal": "Equal on both sides"
     }
   },
+  "criteriaChecklists": {
+    "title": "Bárány Society criteria checklists",
+    "disclaimer": "Support only: items reflect documented history and exam data. This is not a diagnosis.",
+    "loading": "Loading criteria checklists…",
+    "documentedCount": "{documented} of {total} items documented",
+    "versionLine": "Criteria version {version} ({year})",
+    "status": {
+      "documented": "Documented",
+      "missing": "Missing",
+      "clinician_review": "Clinician review"
+    },
+    "hints": {
+      "episodic_vertigo": "Record episodic vestibular attacks with duration in history.",
+      "audiogram": "Link or record an audiogram for this patient.",
+      "cochlear_symptoms": "Document hearing loss, tinnitus, or aural fullness.",
+      "vestibular_character": "Record vertigo or imbalance character.",
+      "episodic_timing": "Record single or recurrent episodes.",
+      "migraine_features": "Document migraine features or history.",
+      "head_position_trigger": "Document head-position trigger.",
+      "brief_episodes": "Record brief seconds-long episodes.",
+      "posterior_canal_pattern": "Complete positional testing and canal pattern.",
+      "dix_hallpike": "Document Dix–Hallpike with nystagmus details.",
+      "roll_geotropic": "Document roll test with geotropic nystagmus.",
+      "roll_apogeotropic": "Document roll test with apogeotropic nystagmus.",
+      "canal_pattern": "Document positional findings and canal pattern.",
+      "persistent_timing": "Record persistent or continuous course.",
+      "duration_90_days": "Record onset date showing at least 90 days of symptoms.",
+      "postural_triggers": "Document upright, motion, or visual triggers.",
+      "functional_impairment": "Document avoidance or functional impact.",
+      "brief_attacks": "Document recurrent brief attacks.",
+      "imbalance_character": "Record chronic imbalance in history.",
+      "chronic_course": "Record onset at least three months ago.",
+      "head_impulse": "Document bilateral head impulse results.",
+      "timing_duration": "Match timing pattern and episode duration.",
+      "character": "Record symptom character.",
+      "timing_pattern": "Record timing pattern.",
+      "triggers": "Record at least one trigger.",
+      "auditory_symptoms": "Record auditory symptoms.",
+      "positional_test": "Document positional test findings."
+    }
+  },
   "canalPattern": {
     "title": "Canal pattern (for clinician review)",
     "suggested": "Suggested pattern",

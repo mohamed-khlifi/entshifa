@@ -46,7 +46,7 @@ criteria, not from memory, and test each one.
 
 ---
 
-## - [ ] P6-04 Criteria checklists
+## - [x] P6-04 Criteria checklists
 
 Barany Society criteria for Meniere's, vestibular migraine, BPPV by canal,
 PPPD, vestibular paroxysmia, bilateral vestibulopathy, as data-driven

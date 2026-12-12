@@ -98,6 +98,22 @@ POSITIONAL_SYMPTOMS = ("none", "vertigo", "nausea")
 
 ROLL_STRONGER_SIDES = ("right", "left", "equal")
 
+CRITERIA_LOCALES = ("en", "fr", "ar")
+
+CRITERIA_ITEM_STATUSES = ("documented", "missing", "clinician_review")
+
+CRITERIA_SET_CODES = (
+    "meniere_definite",
+    "meniere_probable",
+    "vestibular_migraine",
+    "bppv_posterior",
+    "bppv_horizontal_geotropic",
+    "bppv_horizontal_apogeotropic",
+    "pppd",
+    "vestibular_paroxysmia",
+    "bilateral_vestibulopathy",
+)
+
 CANAL_PATTERNS = (
     "no_positional_tests",
     "no_positional_nystagmus",

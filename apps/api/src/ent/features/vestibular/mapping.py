@@ -18,15 +18,32 @@ from ent.engines.vestibular.canal_pattern import (
     format_canal_pattern,
     match_canal_pattern,
 )
+from ent.engines.vestibular.criteria import (
+    REFERENCE as CRITERIA_REFERENCE,
+)
+from ent.engines.vestibular.criteria import (
+    VERSION as CRITERIA_VERSION,
+)
+from ent.engines.vestibular.criteria import (
+    CriteriaItemSpec,
+    CriteriaSetSpec,
+    EvaluatedChecklist,
+    VestibularEvidenceInput,
+    evaluate_all_criteria_sets,
+)
 from ent.engines.vestibular.hints import VERSION as HINTS_VERSION
 from ent.engines.vestibular.hints import HintsDisplayInput
 from ent.engines.vestibular.summary import VERSION as SUMMARY_VERSION
 from ent.engines.vestibular.types import VertigoHistorySummaryInput
 from ent.features.questionnaires.models import QuestionnaireResponse
+from ent.features.vestibular.criteria_models import VestibularCriteriaSet
 from ent.features.vestibular.models import PositionalTest, VestibularAssessment
 from ent.features.vestibular.schemas.responses import (
     CanalPatternFlagRead,
     CanalPatternRead,
+    CriteriaChecklistItemRead,
+    CriteriaChecklistRead,
+    CriteriaChecklistsResponse,
     DhiSummaryRead,
     GazeNystagmusRead,
     HintsDisplayRead,
@@ -348,3 +365,154 @@ def _optional_int(value: object) -> int | None:
     if value is None:
         return None
     return int(str(value))
+
+
+def evidence_input_from_assessment(
+    row: VestibularAssessment,
+    *,
+    positional: list[PositionalTest],
+    has_audiogram_on_record: bool,
+) -> VestibularEvidenceInput:
+    auditory = tuple(item.symptom for item in auditory_from_json(row.auditory_symptoms))
+    pattern_input = canal_pattern_input_from_rows(
+        positional,
+        roll_stronger_side=row.roll_stronger_side,
+    )
+    pattern_result = match_canal_pattern(pattern_input, locale="en")
+    effective_pattern = row.confirmed_pattern or row.suggested_pattern
+    if effective_pattern is None and pattern_result.value:
+        effective_pattern = pattern_result.value
+    as_of = row.performed_at.date()
+    return VestibularEvidenceInput(
+        character=row.character,
+        timing_pattern=row.timing_pattern,
+        episode_duration=row.episode_duration,
+        triggers=tuple(str(code) for code in row.triggers),
+        auditory_symptoms=auditory,
+        migraine_features=tuple(str(code) for code in row.migraine_features),
+        associated_features=tuple(str(code) for code in row.associated_features),
+        first_episode_onset_date=row.first_episode_onset_date,
+        current_episode_onset_date=row.current_episode_onset_date,
+        as_of_date=as_of,
+        hit_right=row.hit_right,
+        hit_left=row.hit_left,
+        positional_findings=pattern_input.findings,
+        effective_canal_pattern=effective_pattern,
+        has_audiogram_on_record=has_audiogram_on_record,
+    )
+
+
+def criteria_set_specs_from_rows(
+    sets: list[VestibularCriteriaSet],
+) -> tuple[CriteriaSetSpec, ...]:
+    specs: list[CriteriaSetSpec] = []
+    for row in sets:
+        items = tuple(
+            CriteriaItemSpec(
+                item_code=item.item_code,
+                position=item.position,
+                evidence_rule=dict(item.evidence_rule),
+            )
+            for item in sorted(row.items, key=lambda entry: entry.position)
+            if item.deleted_at is None
+        )
+        specs.append(
+            CriteriaSetSpec(
+                code=row.code,
+                criteria_version=row.criteria_version,
+                publication_year=int(row.publication_year),
+                citation=row.citation,
+                display_order=int(row.display_order),
+                items=items,
+            ),
+        )
+    return tuple(specs)
+
+
+def _translation_text(
+    translations: list[Any],
+    *,
+    criteria_item_id: int | None,
+    locale: str,
+) -> str | None:
+    exact = None
+    fallback = None
+    for entry in translations:
+        if entry.deleted_at is not None:
+            continue
+        if entry.criteria_item_id != criteria_item_id:
+            continue
+        if entry.locale == locale:
+            exact = entry.text
+        if entry.locale == "en":
+            fallback = entry.text
+    return exact or fallback
+
+
+def criteria_checklists_response(
+    *,
+    assessment_public_id: str,
+    locale: str,
+    sets: list[VestibularCriteriaSet],
+    evaluated: tuple[EvaluatedChecklist, ...],
+) -> CriteriaChecklistsResponse:
+    by_code = {row.code: row for row in sets}
+    checklists: list[CriteriaChecklistRead] = []
+    for result in evaluated:
+        row = by_code[result.set_code]
+        title = (
+            _translation_text(
+                row.translations,
+                criteria_item_id=None,
+                locale=locale,
+            )
+            or result.set_code
+        )
+        items_by_code = {item.item_code: item for item in row.items}
+        items: list[CriteriaChecklistItemRead] = []
+        for item in result.items:
+            item_row = items_by_code[item.item_code]
+            text = (
+                _translation_text(
+                    item_row.translations,
+                    criteria_item_id=int(item_row.id),
+                    locale=locale,
+                )
+                or item.item_code
+            )
+            items.append(
+                CriteriaChecklistItemRead(
+                    item_code=item.item_code,
+                    position=item.position,
+                    text=text,
+                    status=item.status,
+                    missing_hint=item.missing_hint,
+                ),
+            )
+        checklists.append(
+            CriteriaChecklistRead(
+                code=result.set_code,
+                title=title,
+                criteria_version=result.criteria_version,
+                publication_year=result.publication_year,
+                citation=result.citation,
+                documented_count=result.documented_count,
+                missing_count=result.missing_count,
+                clinician_review_count=result.clinician_review_count,
+                items=items,
+            ),
+        )
+    return CriteriaChecklistsResponse(
+        assessment_id=assessment_public_id,
+        locale=locale,
+        engine_version=CRITERIA_VERSION,
+        reference=CRITERIA_REFERENCE,
+        checklists=checklists,
+    )
+
+
+def evaluate_criteria_for_sets(
+    specs: tuple[CriteriaSetSpec, ...],
+    evidence: VestibularEvidenceInput,
+) -> tuple[EvaluatedChecklist, ...]:
+    return evaluate_all_criteria_sets(specs, evidence)

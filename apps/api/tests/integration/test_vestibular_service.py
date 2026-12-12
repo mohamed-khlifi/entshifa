@@ -11,6 +11,7 @@ from ent.core.db.session import get_session_factory
 from ent.core.utils.ids import new_ulid
 from ent.main import create_app
 from ent.seeds.terminology import seed_terminology
+from ent.seeds.vestibular_criteria import seed_vestibular_criteria
 from ent.settings import get_settings
 from tests.support.clinic_seed import seed_clinic_admin_fixtures
 
@@ -41,6 +42,7 @@ async def test_create_list_and_version_conflict() -> None:
         try:
             fixtures = await seed_clinic_admin_fixtures(session)
             await seed_terminology(session)
+            await seed_vestibular_criteria(session)
             await session.commit()
         except Exception as exc:
             pytest.skip(f"Database not ready: {exc}")

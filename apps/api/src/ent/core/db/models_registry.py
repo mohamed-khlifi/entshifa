@@ -98,6 +98,11 @@ from ent.features.users.models import (
     UserInvitation,
     UserSession,
 )
+from ent.features.vestibular.criteria_models import (
+    VestibularCriteriaItem,
+    VestibularCriteriaSet,
+    VestibularCriteriaTranslation,
+)
 from ent.features.vestibular.models import (
     PositionalTest,
     VestibularAssessment,
@@ -194,6 +199,9 @@ __all__ = [
     "ValueSet",
     "ValueSetMember",
     "VestibularAssessment",
+    "VestibularCriteriaItem",
+    "VestibularCriteriaSet",
+    "VestibularCriteriaTranslation",
     "VestibularRequestIdempotency",
     "PositionalTest",
 ]

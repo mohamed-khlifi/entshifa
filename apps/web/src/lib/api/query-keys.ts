@@ -151,6 +151,8 @@ export const queryKeys = {
       [...queryKeys.vestibular.all, "patient", patientId] as const,
     detail: (assessmentId: string) =>
       [...queryKeys.vestibular.all, "detail", assessmentId] as const,
+    criteria: (assessmentId: string) =>
+      [...queryKeys.vestibular.all, "criteria", assessmentId] as const,
   },
   audiology: {
     all: ["audiology"] as const,

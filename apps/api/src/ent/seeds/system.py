@@ -25,7 +25,9 @@ from ent.seeds.versions import (
     PROTOCOLS_VERSION,
     TEMPLATES_VERSION,
     TERMINOLOGY_VERSION,
+    VESTIBULAR_CRITERIA_VERSION,
 )
+from ent.seeds.vestibular_criteria import seed_vestibular_criteria
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,6 +48,7 @@ async def seed_system(session: AsyncSession) -> SystemSeedReport:
     await seed_formulary(session)
     protocols_created = await seed_protocols(session)
     instruments_created = await seed_instruments(session)
+    criteria_created = await seed_vestibular_criteria(session)
     created = 0
     if await record_reference_data_version(
         session,
@@ -94,6 +97,13 @@ async def seed_system(session: AsyncSession) -> SystemSeedReport:
         dataset="instruments",
         version=INSTRUMENTS_VERSION,
         notes=f"seed_system launch instruments ({instruments_created} created)",
+    ):
+        created += 1
+    if await record_reference_data_version(
+        session,
+        dataset="vestibular_criteria",
+        version=VESTIBULAR_CRITERIA_VERSION,
+        notes=f"seed_system vestibular criteria ({criteria_created} created)",
     ):
         created += 1
     return SystemSeedReport(

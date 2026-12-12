@@ -79,6 +79,34 @@ class CanalPatternRead(CamelModel):
     flags: list[CanalPatternFlagRead]
 
 
+class CriteriaChecklistItemRead(CamelModel):
+    item_code: str
+    position: int
+    text: str
+    status: str
+    missing_hint: str | None
+
+
+class CriteriaChecklistRead(CamelModel):
+    code: str
+    title: str
+    criteria_version: str
+    publication_year: int
+    citation: str
+    documented_count: int
+    missing_count: int
+    clinician_review_count: int
+    items: list[CriteriaChecklistItemRead]
+
+
+class CriteriaChecklistsResponse(CamelModel):
+    assessment_id: str
+    locale: str
+    engine_version: str
+    reference: str
+    checklists: list[CriteriaChecklistRead]
+
+
 class VestibularAssessmentRead(CamelModel):
     public_id: str
     patient_id: str

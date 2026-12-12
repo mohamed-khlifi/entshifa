@@ -147,6 +147,47 @@
       "equal": "Égal des deux côtés"
     }
   },
+  "criteriaChecklists": {
+    "title": "Critères de la Société Bárány",
+    "disclaimer": "Aide à la décision uniquement : les éléments reflètent l'anamnèse et l'examen documentés. Ce n'est pas un diagnostic.",
+    "loading": "Chargement des listes de critères…",
+    "documentedCount": "{documented} sur {total} éléments documentés",
+    "versionLine": "Version des critères {version} ({year})",
+    "status": {
+      "documented": "Documenté",
+      "missing": "Manquant",
+      "clinician_review": "Revue clinicien"
+    },
+    "hints": {
+      "episodic_vertigo": "Documenter les crises vestibulaires et leur durée.",
+      "audiogram": "Associer un audiogramme au patient.",
+      "cochlear_symptoms": "Documenter acouphènes, plénitude ou perte auditive.",
+      "vestibular_character": "Documenter le type de vertige.",
+      "episodic_timing": "Documenter épisode unique ou récurrent.",
+      "migraine_features": "Documenter signes ou antécédents de migraine.",
+      "head_position_trigger": "Documenter le déclenchement positionnel.",
+      "brief_episodes": "Documenter des épisodes très brefs.",
+      "posterior_canal_pattern": "Compléter les tests positionnels et le profil canal.",
+      "dix_hallpike": "Documenter Dix–Hallpike avec le nystagmus.",
+      "roll_geotropic": "Documenter la rotation avec nystagmus géotrope.",
+      "roll_apogeotropic": "Documenter la rotation avec nystagmus apogéotrope.",
+      "canal_pattern": "Documenter les tests positionnels et le profil.",
+      "persistent_timing": "Documenter un tableau persistant.",
+      "duration_90_days": "Date de début couvrant au moins 90 jours.",
+      "postural_triggers": "Documenter déclencheurs posturaux ou visuels.",
+      "functional_impairment": "Documenter retentissement ou évitement.",
+      "brief_attacks": "Documenter des crises brèves récurrentes.",
+      "imbalance_character": "Documenter un déséquilibre chronique.",
+      "chronic_course": "Documenter un début depuis au moins trois mois.",
+      "head_impulse": "Documenter l'hyper-impulsion céphalique bilatérale.",
+      "timing_duration": "Harmoniser temporalité et durée des épisodes.",
+      "character": "Documenter le caractère des symptômes.",
+      "timing_pattern": "Documenter la temporalité.",
+      "triggers": "Documenter au moins un déclencheur.",
+      "auditory_symptoms": "Documenter les symptômes cochléaires.",
+      "positional_test": "Documenter les manœuvres positionnelles."
+    }
+  },
   "canalPattern": {
     "title": "Profil canalaire (relecture clinicien)",
     "suggested": "Profil suggéré",

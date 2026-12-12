@@ -147,6 +147,47 @@
       "equal": "متساوٍ على الجانبين"
     }
   },
+  "criteriaChecklists": {
+    "title": "قوائم معايير جمعية باراني",
+    "disclaimer": "دعم فقط: العناصر تعكس التاريخ والفحص المسجلين. هذا ليس تشخيصاً.",
+    "loading": "جارٍ تحميل قوائم المعايير…",
+    "documentedCount": "{documented} من {total} عناصر موثقة",
+    "versionLine": "إصدار المعايير {version} ({year})",
+    "status": {
+      "documented": "موثق",
+      "missing": "ناقص",
+      "clinician_review": "مراجعة طبيب"
+    },
+    "hints": {
+      "episodic_vertigo": "سجّل نوبات دهيليزية ومدتها.",
+      "audiogram": "اربط audiogram للمريض.",
+      "cochlear_symptoms": "وثّق طنيناً أو امتلاء أو فقدان سمع.",
+      "vestibular_character": "سجّل صفة الدوار.",
+      "episodic_timing": "سجّل حلقة واحدة أو متكررة.",
+      "migraine_features": "وثّق معالم الصداع النصفي.",
+      "head_position_trigger": "وثّق محفّز وضع الرأس.",
+      "brief_episodes": "سجّل حلقات قصيرة جداً.",
+      "posterior_canal_pattern": "أكمل الاختبارات الوضعية ونمط القناة.",
+      "dix_hallpike": "وثّق ديكس-هالبايك والارتعاش.",
+      "roll_geotropic": "وثّق اختبار الدوران جيوتروب.",
+      "roll_apogeotropic": "وثّق اختبار الدوران أبوجيوتروب.",
+      "canal_pattern": "وثّق الاختبارات الوضعية والنمط.",
+      "persistent_timing": "سجّل مساراً مستمراً.",
+      "duration_90_days": "تاريخ بدء يغطي 90 يوماً على الأقل.",
+      "postural_triggers": "وثّق محفّزات وضعية أو بصرية.",
+      "functional_impairment": "وثّق التأثير الوظيفي أو التجنب.",
+      "brief_attacks": "سجّل نوبات قصيرة متكررة.",
+      "imbalance_character": "سجّل عدم توازن مزمن.",
+      "chronic_course": "سجّل بدءاً منذ ثلاثة أشهر على الأقل.",
+      "head_impulse": "وثّق دفع الرأس على الجانبين.",
+      "timing_duration": "طابِق النمط الزمني ومدة الحلقة.",
+      "character": "سجّل صفة العرض.",
+      "timing_pattern": "سجّل النمط الزمني.",
+      "triggers": "سجّل محفّزاً واحداً على الأقل.",
+      "auditory_symptoms": "سجّل الأعراض السمعية.",
+      "positional_test": "وثّق الاختبارات الوضعية."
+    }
+  },
   "canalPattern": {
     "title": "نمط القناة (مراجعة الطبيب)",
     "suggested": "النمط المقترح",

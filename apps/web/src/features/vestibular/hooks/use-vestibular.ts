@@ -9,6 +9,7 @@ import {
   fetchVestibularAssessment,
   fetchVestibularAssessments,
   confirmCanalPattern,
+  fetchCriteriaChecklists,
   updateVestibularAssessment,
   updateVestibularExam,
 } from "@/features/vestibular/api/vestibular.api";
@@ -56,6 +57,15 @@ export function useVestibularAssessment(
   });
 }
 
+export function useVestibularCriteria(assessmentId: string | null) {
+  return useQuery({
+    queryKey: queryKeys.vestibular.criteria(assessmentId ?? "none"),
+    queryFn: () => fetchCriteriaChecklists(assessmentId!),
+    enabled: assessmentId !== null,
+    staleTime: 30_000,
+  });
+}
+
 export function useCreateVestibularAssessment(patientId: string) {
   const client = useQueryClient();
   const t = useTranslations("vestibular");
@@ -98,6 +108,9 @@ export function useUpdateVestibularAssessment(patientId: string) {
       await client.invalidateQueries({
         queryKey: queryKeys.vestibular.patient(patientId),
       });
+      await client.invalidateQueries({
+        queryKey: queryKeys.vestibular.criteria(variables.assessmentId),
+      });
       toast.success(t("state.saved"));
     },
     onError,
@@ -124,6 +137,9 @@ export function useConfirmCanalPattern(patientId: string) {
       await client.invalidateQueries({
         queryKey: queryKeys.vestibular.patient(patientId),
       });
+      await client.invalidateQueries({
+        queryKey: queryKeys.vestibular.criteria(variables.assessmentId),
+      });
       toast.success(t("state.saved"));
     },
     onError,
@@ -149,6 +165,9 @@ export function useUpdateVestibularExam(patientId: string) {
       );
       await client.invalidateQueries({
         queryKey: queryKeys.vestibular.patient(patientId),
+      });
+      await client.invalidateQueries({
+        queryKey: queryKeys.vestibular.criteria(variables.assessmentId),
       });
       toast.success(t("state.saved"));
     },

@@ -6,6 +6,7 @@ import type {
   VestibularAssessmentUpdate,
   CanalPatternConfirm,
   VestibularExamUpdate,
+  CriteriaChecklistsResponse,
 } from "@/lib/api/generated";
 
 export async function fetchVestibularAssessments(
@@ -27,6 +28,14 @@ export async function fetchVestibularAssessment(
 ): Promise<VestibularAssessmentRead> {
   return apiFetch<VestibularAssessmentRead>(
     `/api/v1/vestibular-assessments/${encodeURIComponent(assessmentId)}`,
+  );
+}
+
+export async function fetchCriteriaChecklists(
+  assessmentId: string,
+): Promise<CriteriaChecklistsResponse> {
+  return apiFetch<CriteriaChecklistsResponse>(
+    `/api/v1/vestibular-assessments/${encodeURIComponent(assessmentId)}/criteria-checklists`,
   );
 }
 

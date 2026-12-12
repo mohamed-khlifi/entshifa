@@ -2,15 +2,28 @@
 
 from __future__ import annotations
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from ent.core.repository.base import BaseRepository
 from ent.core.repository.pagination import Page, normalize_pagination
 from ent.core.schemas.base import PaginationParams
+from ent.features.vestibular.criteria_models import (
+    VestibularCriteriaItem,
+    VestibularCriteriaSet,
+)
 from ent.features.vestibular.models import (
     PositionalTest,
     VestibularAssessment,
     VestibularRequestIdempotency,
+)
+
+_CRITERIA_LOAD = (
+    selectinload(VestibularCriteriaSet.items).selectinload(
+        VestibularCriteriaItem.translations,
+    ),
+    selectinload(VestibularCriteriaSet.translations),
 )
 
 
@@ -63,6 +76,38 @@ class VestibularIdempotencyRepository(BaseRepository[VestibularRequestIdempotenc
             ),
         )
         return result.scalar_one_or_none()
+
+
+class VestibularCriteriaRepository:
+    """Loads effective Bárány criteria sets for a clinic (system + overrides)."""
+
+    def __init__(self, session: AsyncSession, clinic_id: int) -> None:
+        self.session = session
+        self.clinic_id = clinic_id
+
+    async def list_current_sets(self) -> list[VestibularCriteriaSet]:
+        stmt = (
+            select(VestibularCriteriaSet)
+            .where(
+                VestibularCriteriaSet.deleted_at.is_(None),
+                VestibularCriteriaSet.is_current.is_(True),
+                or_(
+                    VestibularCriteriaSet.clinic_id.is_(None),
+                    VestibularCriteriaSet.clinic_id == self.clinic_id,
+                ),
+            )
+            .options(*_CRITERIA_LOAD)
+            .order_by(VestibularCriteriaSet.display_order)
+        )
+        rows = list((await self.session.scalars(stmt)).unique().all())
+        by_code: dict[str, VestibularCriteriaSet] = {}
+        for row in rows:
+            current = by_code.get(row.code)
+            if current is None:
+                by_code[row.code] = row
+            elif row.clinic_id is not None and current.clinic_id is None:
+                by_code[row.code] = row
+        return sorted(by_code.values(), key=lambda item: item.display_order)
 
 
 class PositionalTestRepository(BaseRepository[PositionalTest]):

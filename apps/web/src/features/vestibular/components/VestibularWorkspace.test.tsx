@@ -32,6 +32,11 @@ vi.mock("../hooks/use-vestibular", () => ({
     mutateAsync: vi.fn(),
     isPending: false,
   }),
+  useVestibularCriteria: () => ({
+    isLoading: false,
+    isError: false,
+    data: null,
+  }),
 }));
 
 describe("VestibularWorkspace", () => {

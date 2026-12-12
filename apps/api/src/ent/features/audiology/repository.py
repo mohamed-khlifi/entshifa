@@ -42,6 +42,14 @@ class AudiogramRepository(BaseRepository[Audiogram]):
         )
         return result.one_or_none()
 
+    async def patient_has_audiogram(self, patient_id: int) -> bool:
+        count = await self.session.scalar(
+            select(func.count()).select_from(
+                self._base_query().where(Audiogram.patient_id == patient_id).subquery()
+            )
+        )
+        return int(count or 0) > 0
+
     async def list_audiograms(
         self,
         page: PaginationParams,

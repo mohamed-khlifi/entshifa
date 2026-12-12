@@ -19,6 +19,7 @@ from ent.core.utils.ids import new_ulid
 from ent.engines.vestibular.canal_pattern import match_canal_pattern
 from ent.engines.vestibular.hints import build_hints_display
 from ent.engines.vestibular.summary import build_vertigo_summary
+from ent.features.audiology.repository import AudiogramRepository
 from ent.features.encounters.repository import EncounterRepository
 from ent.features.patients.models import Patient
 from ent.features.patients.policies import created_by_scope
@@ -51,7 +52,11 @@ from ent.features.vestibular.mapping import (
     auditory_to_json,
     canal_pattern_input_from_rows,
     canal_pattern_read,
+    criteria_checklists_response,
+    criteria_set_specs_from_rows,
     dhi_summary,
+    evaluate_criteria_for_sets,
+    evidence_input_from_assessment,
     hints_input_from_row,
     hints_read,
     positional_read,
@@ -68,6 +73,7 @@ from ent.features.vestibular.models import (
 from ent.features.vestibular.repository import (
     PositionalTestRepository,
     VestibularAssessmentRepository,
+    VestibularCriteriaRepository,
     VestibularIdempotencyRepository,
 )
 from ent.features.vestibular.rules import validate_history_payload
@@ -79,7 +85,10 @@ from ent.features.vestibular.schemas.requests import (
     VestibularAssessmentCreate,
     VestibularAssessmentUpdate,
 )
-from ent.features.vestibular.schemas.responses import VestibularAssessmentRead
+from ent.features.vestibular.schemas.responses import (
+    CriteriaChecklistsResponse,
+    VestibularAssessmentRead,
+)
 
 WriteBody = VestibularAssessmentCreate | VestibularAssessmentUpdate
 
@@ -393,6 +402,52 @@ class VestibularService:
             public_id,
             content_locale=_locale(content_locale),
         )
+
+    async def get_criteria_checklists(
+        self,
+        *,
+        user: CurrentUser,
+        public_id: str,
+        content_locale: str,
+    ) -> CriteriaChecklistsResponse:
+        self._bind(user)
+        locale = _locale(content_locale)
+        row = await self._require(user, public_id)
+        positional = await PositionalTestRepository(
+            self._session,
+            clinic_id=user.clinic_id,
+        ).list_for_assessment(int(row.id))
+        has_audiogram = await AudiogramRepository(
+            self._session,
+            clinic_id=user.clinic_id,
+        ).patient_has_audiogram(int(row.patient_id))
+        evidence = evidence_input_from_assessment(
+            row,
+            positional=positional,
+            has_audiogram_on_record=has_audiogram,
+        )
+        criteria_sets = await VestibularCriteriaRepository(
+            self._session,
+            clinic_id=user.clinic_id,
+        ).list_current_sets()
+        specs = criteria_set_specs_from_rows(criteria_sets)
+        evaluated = evaluate_criteria_for_sets(specs, evidence)
+        response = criteria_checklists_response(
+            assessment_public_id=row.public_id,
+            locale=locale,
+            sets=criteria_sets,
+            evaluated=evaluated,
+        )
+        self._audit.record_access(
+            action="criteria_checklists",
+            entity_type="vestibular_assessment",
+            clinic_id=user.clinic_id,
+            entity_id=row.id,
+            entity_public_id=row.public_id,
+            patient_id=row.patient_id,
+        )
+        await self._session.commit()
+        return response
 
     async def list_for_patient(
         self,

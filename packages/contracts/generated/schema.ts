@@ -3330,6 +3330,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/vestibular-assessments/{assessment_id}/criteria-checklists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Vestibular Criteria Checklists */
+        get: operations["get_vestibular_criteria_checklists_api_v1_vestibular_assessments__assessment_id__criteria_checklists_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/vestibular-assessments/{assessment_id}/exam": {
         parameters: {
             query?: never;
@@ -4676,6 +4693,53 @@ export interface components {
         ConsultationReportInput: {
             /** Conclusion */
             conclusion?: string | null;
+        };
+        /** CriteriaChecklistItemRead */
+        CriteriaChecklistItemRead: {
+            /** Itemcode */
+            itemCode: string;
+            /** Missinghint */
+            missingHint: string | null;
+            /** Position */
+            position: number;
+            /** Status */
+            status: string;
+            /** Text */
+            text: string;
+        };
+        /** CriteriaChecklistRead */
+        CriteriaChecklistRead: {
+            /** Citation */
+            citation: string;
+            /** Clinicianreviewcount */
+            clinicianReviewCount: number;
+            /** Code */
+            code: string;
+            /** Criteriaversion */
+            criteriaVersion: string;
+            /** Documentedcount */
+            documentedCount: number;
+            /** Items */
+            items: components["schemas"]["CriteriaChecklistItemRead"][];
+            /** Missingcount */
+            missingCount: number;
+            /** Publicationyear */
+            publicationYear: number;
+            /** Title */
+            title: string;
+        };
+        /** CriteriaChecklistsResponse */
+        CriteriaChecklistsResponse: {
+            /** Assessmentid */
+            assessmentId: string;
+            /** Checklists */
+            checklists: components["schemas"]["CriteriaChecklistRead"][];
+            /** Engineversion */
+            engineVersion: string;
+            /** Locale */
+            locale: string;
+            /** Reference */
+            reference: string;
         };
         /** CustomRoleCreate */
         CustomRoleCreate: {
@@ -19687,6 +19751,40 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VestibularAssessmentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_vestibular_criteria_checklists_api_v1_vestibular_assessments__assessment_id__criteria_checklists_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Clinic-Id"?: string | null;
+                "Accept-Language"?: string | null;
+            };
+            path: {
+                assessment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CriteriaChecklistsResponse"];
                 };
             };
             /** @description Validation Error */

@@ -38,6 +38,7 @@ REFERENCE_DATASETS: tuple[str, ...] = (
     "permissions",
     "templates",
     "encounter_templates",
+    "vestibular_criteria",
 )
 
 

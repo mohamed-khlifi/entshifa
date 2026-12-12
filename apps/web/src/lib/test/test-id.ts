@@ -800,6 +800,23 @@ export const testIds = {
       "vestibular",
       "canal-pattern-override-submit",
     ),
+    criteriaChecklists: testId("vestibular", "criteria-checklists"),
+    criteriaChecklist: (code: string) =>
+      testId("vestibular", "criteria-checklist", examinationToken(code)),
+    criteriaItem: (code: string, itemCode: string) =>
+      testId(
+        "vestibular",
+        "criteria-item",
+        examinationToken(code),
+        examinationToken(itemCode),
+      ),
+    criteriaMissingHint: (code: string, itemCode: string) =>
+      testId(
+        "vestibular",
+        "criteria-missing-hint",
+        examinationToken(code),
+        examinationToken(itemCode),
+      ),
   },
 } as const;
 

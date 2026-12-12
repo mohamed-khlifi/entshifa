@@ -20,7 +20,10 @@ from ent.features.vestibular.schemas.requests import (
     VestibularAssessmentCreate,
     VestibularAssessmentUpdate,
 )
-from ent.features.vestibular.schemas.responses import VestibularAssessmentRead
+from ent.features.vestibular.schemas.responses import (
+    CriteriaChecklistsResponse,
+    VestibularAssessmentRead,
+)
 from ent.features.vestibular.service import VestibularService
 
 router = APIRouter(tags=["vestibular"])
@@ -131,6 +134,23 @@ async def confirm_vestibular_canal_pattern(
         user=user,
         public_id=assessment_id,
         body=body,
+        content_locale=content_locale,
+    )
+
+
+@router.get(
+    "/api/v1/vestibular-assessments/{assessment_id}/criteria-checklists",
+    response_model=CriteriaChecklistsResponse,
+)
+async def get_vestibular_criteria_checklists(
+    assessment_id: str,
+    user: CurrentUser = Depends(require(Permission.PATIENT_READ_CLINIC)),
+    service: VestibularService = Depends(get_vestibular_service),
+    content_locale: str = Depends(get_content_locale),
+) -> CriteriaChecklistsResponse:
+    return await service.get_criteria_checklists(
+        user=user,
+        public_id=assessment_id,
         content_locale=content_locale,
     )
 

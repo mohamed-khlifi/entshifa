@@ -333,6 +333,9 @@ export type VestibularAssessmentUpdate = Schemas["VestibularAssessmentUpdate"];
 export type VestibularExamUpdate = Schemas["VestibularExamUpdate"];
 export type CanalPatternConfirm = Schemas["CanalPatternConfirm"];
 export type CanalPatternRead = Schemas["CanalPatternRead"];
+export type CriteriaChecklistItemRead = Schemas["CriteriaChecklistItemRead"];
+export type CriteriaChecklistRead = Schemas["CriteriaChecklistRead"];
+export type CriteriaChecklistsResponse = Schemas["CriteriaChecklistsResponse"];
 export type PageSchemaVestibularAssessmentRead =
   Schemas["PageSchema_VestibularAssessmentRead_"];
 export type VertigoSummaryRead = Schemas["VertigoSummaryRead"];

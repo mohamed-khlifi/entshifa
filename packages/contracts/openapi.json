@@ -4534,6 +4534,138 @@
         "title": "ConsultationReportInput",
         "type": "object"
       },
+      "CriteriaChecklistItemRead": {
+        "properties": {
+          "itemCode": {
+            "title": "Itemcode",
+            "type": "string"
+          },
+          "missingHint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Missinghint"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "itemCode",
+          "position",
+          "text",
+          "status",
+          "missingHint"
+        ],
+        "title": "CriteriaChecklistItemRead",
+        "type": "object"
+      },
+      "CriteriaChecklistRead": {
+        "properties": {
+          "citation": {
+            "title": "Citation",
+            "type": "string"
+          },
+          "clinicianReviewCount": {
+            "title": "Clinicianreviewcount",
+            "type": "integer"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "criteriaVersion": {
+            "title": "Criteriaversion",
+            "type": "string"
+          },
+          "documentedCount": {
+            "title": "Documentedcount",
+            "type": "integer"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CriteriaChecklistItemRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "missingCount": {
+            "title": "Missingcount",
+            "type": "integer"
+          },
+          "publicationYear": {
+            "title": "Publicationyear",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "criteriaVersion",
+          "publicationYear",
+          "citation",
+          "documentedCount",
+          "missingCount",
+          "clinicianReviewCount",
+          "items"
+        ],
+        "title": "CriteriaChecklistRead",
+        "type": "object"
+      },
+      "CriteriaChecklistsResponse": {
+        "properties": {
+          "assessmentId": {
+            "title": "Assessmentid",
+            "type": "string"
+          },
+          "checklists": {
+            "items": {
+              "$ref": "#/components/schemas/CriteriaChecklistRead"
+            },
+            "title": "Checklists",
+            "type": "array"
+          },
+          "engineVersion": {
+            "title": "Engineversion",
+            "type": "string"
+          },
+          "locale": {
+            "title": "Locale",
+            "type": "string"
+          },
+          "reference": {
+            "title": "Reference",
+            "type": "string"
+          }
+        },
+        "required": [
+          "assessmentId",
+          "locale",
+          "engineVersion",
+          "reference",
+          "checklists"
+        ],
+        "title": "CriteriaChecklistsResponse",
+        "type": "object"
+      },
       "CustomRoleCreate": {
         "properties": {
           "code": {
@@ -46886,6 +47018,85 @@
           }
         ],
         "summary": "Confirm Vestibular Canal Pattern",
+        "tags": [
+          "vestibular"
+        ]
+      }
+    },
+    "/api/v1/vestibular-assessments/{assessment_id}/criteria-checklists": {
+      "get": {
+        "operationId": "get_vestibular_criteria_checklists_api_v1_vestibular_assessments__assessment_id__criteria_checklists_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "assessment_id",
+            "required": true,
+            "schema": {
+              "title": "Assessment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-Clinic-Id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Clinic-Id"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Accept-Language",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CriteriaChecklistsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Vestibular Criteria Checklists",
         "tags": [
           "vestibular"
         ]
