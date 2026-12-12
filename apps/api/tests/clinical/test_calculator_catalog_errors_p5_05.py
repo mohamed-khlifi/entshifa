@@ -99,6 +99,31 @@ def test_evaluate_maps_airway_input_error() -> None:
 
 
 @pytest.mark.clinical
+def test_evaluate_maps_vestibular_input_error() -> None:
+    from ent.engines.vestibular.errors import VestibularInputError
+
+    def _boom(_raw: object) -> object:
+        raise VestibularInputError("vestibular.caloric_spv_out_of_range")
+
+    spec, _ = catalog._CATALOG["vestibular.jongkees"]
+    catalog._CATALOG["vestibular.jongkees"] = (spec, _boom)
+    try:
+        with pytest.raises(CalculatorInputError) as exc:
+            catalog.evaluate_calculator(
+                "vestibular.jongkees",
+                {
+                    "right_warm_spv": "10",
+                    "right_cool_spv": "10",
+                    "left_warm_spv": "10",
+                    "left_cool_spv": "10",
+                },
+            )
+        assert exc.value.code == "calculator.clinical_input"
+    finally:
+        catalog._CATALOG["vestibular.jongkees"] = (spec, catalog._run_jongkees)
+
+
+@pytest.mark.clinical
 def test_evaluate_maps_general_input_error() -> None:
     from ent.engines.general.errors import GeneralCalculatorInputError
 

@@ -166,3 +166,33 @@ def test_pta_fletcher_formula_sparse_grid() -> None:
     }
     result = evaluate_calculator("audiology.pta", raw)
     assert result.value
+
+
+@pytest.mark.clinical
+def test_vhit_catalog_parses_saccade_strings() -> None:
+    result = evaluate_calculator(
+        "vestibular.vhit_gains",
+        {
+            "right_lateral_gain": "0.9",
+            "right_lateral_saccade": "yes",
+            "left_lateral_gain": "0.85",
+            "left_lateral_saccade": "false",
+        },
+    )
+    assert result.value == "evaluated"
+    assert result.inputs["right_lateral_saccade"] == "true"
+    assert result.inputs["left_lateral_saccade"] == "false"
+
+
+@pytest.mark.clinical
+def test_jongkees_catalog_default_threshold() -> None:
+    result = evaluate_calculator(
+        "vestibular.jongkees",
+        {
+            "right_warm_spv": "10",
+            "right_cool_spv": "10",
+            "left_warm_spv": "10",
+            "left_cool_spv": "10",
+        },
+    )
+    assert result.value == "0.00"

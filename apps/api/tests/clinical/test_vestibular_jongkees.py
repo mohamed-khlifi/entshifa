@@ -7,7 +7,11 @@ from decimal import Decimal
 import pytest
 
 from ent.engines.vestibular.errors import VestibularInputError
-from ent.engines.vestibular.jongkees import JongkeesInput, evaluate_jongkees
+from ent.engines.vestibular.jongkees import (
+    JongkeesInput,
+    evaluate_jongkees,
+    jongkees_checklist,
+)
 
 
 @pytest.mark.clinical
@@ -73,3 +77,63 @@ def test_jongkees_rejects_out_of_range_spv() -> None:
     with pytest.raises(VestibularInputError) as exc:
         evaluate_jongkees(data)
     assert exc.value.code == "vestibular.caloric_spv_out_of_range"
+
+
+@pytest.mark.clinical
+def test_jongkees_rejects_negative_spv() -> None:
+    data = JongkeesInput(
+        right_warm=Decimal("-1"),
+        right_cool=Decimal("10"),
+        left_warm=Decimal("5"),
+        left_cool=Decimal("5"),
+        threshold_pct=Decimal("25"),
+    )
+    with pytest.raises(VestibularInputError) as exc:
+        evaluate_jongkees(data)
+    assert exc.value.code == "vestibular.caloric_spv_out_of_range"
+
+
+@pytest.mark.clinical
+def test_jongkees_rejects_threshold_out_of_range() -> None:
+    data = JongkeesInput(
+        right_warm=Decimal("10"),
+        right_cool=Decimal("10"),
+        left_warm=Decimal("10"),
+        left_cool=Decimal("10"),
+        threshold_pct=Decimal("0"),
+    )
+    with pytest.raises(VestibularInputError) as exc:
+        evaluate_jongkees(data)
+    assert exc.value.code == "vestibular.caloric_threshold_out_of_range"
+
+
+@pytest.mark.clinical
+def test_jongkees_left_weakness_and_left_beating() -> None:
+    data = JongkeesInput(
+        right_warm=Decimal("5"),
+        right_cool=Decimal("5"),
+        left_warm=Decimal("20"),
+        left_cool=Decimal("10"),
+        threshold_pct=Decimal("25"),
+    )
+    result = evaluate_jongkees(data)
+    assert result.weaker_ear == "left"
+    assert result.unilateral_weakness_pct == Decimal("-50.00")
+    assert result.preponderance_direction == "left_beating"
+    flags = {flag.code: flag.detail for flag in result.calculation.flags}
+    assert flags["weaker_ear"]["ear"] == "left"
+    assert flags["preponderance_direction"]["direction"] == "left_beating"
+
+
+@pytest.mark.clinical
+def test_jongkees_checklist_returns_calculation() -> None:
+    data = JongkeesInput(
+        right_warm=Decimal("10"),
+        right_cool=Decimal("10"),
+        left_warm=Decimal("10"),
+        left_cool=Decimal("10"),
+        threshold_pct=Decimal("25"),
+    )
+    calculation = jongkees_checklist(data)
+    assert calculation.value == "0.00"
+    assert calculation.unit == "%"
