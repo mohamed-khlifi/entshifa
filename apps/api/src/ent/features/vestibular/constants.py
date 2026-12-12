@@ -114,6 +114,28 @@ CRITERIA_SET_CODES = (
     "bilateral_vestibulopathy",
 )
 
+LAB_TEST_TYPES = (
+    "vhit",
+    "caloric",
+    "cvemp",
+    "ovemp",
+    "posturography",
+    "rotary",
+)
+
+VHIT_CANALS = (
+    "right_lateral",
+    "left_lateral",
+    "right_anterior",
+    "left_anterior",
+    "right_posterior",
+    "left_posterior",
+)
+
+VEMP_STATUSES = ("present", "absent")
+
+LAB_RESOURCE_CREATE = "vestibular_lab_result"
+
 CANAL_PATTERNS = (
     "no_positional_tests",
     "no_positional_nystagmus",

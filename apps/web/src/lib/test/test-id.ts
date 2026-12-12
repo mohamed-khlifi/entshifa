@@ -817,6 +817,20 @@ export const testIds = {
         examinationToken(code),
         examinationToken(itemCode),
       ),
+    labPanel: testId("vestibular", "lab-panel"),
+    labLoading: testId("vestibular", "lab-loading"),
+    labError: testId("vestibular", "lab-error"),
+    labEmpty: testId("vestibular", "lab-empty"),
+    labList: testId("vestibular", "lab-list"),
+    labTestType: testId("vestibular", "lab-test-type"),
+    labSave: testId("vestibular", "lab-save"),
+    labCaloricRightWarm: testId("vestibular", "lab-caloric-right-warm"),
+    labCaloricRightCool: testId("vestibular", "lab-caloric-right-cool"),
+    labCaloricLeftWarm: testId("vestibular", "lab-caloric-left-warm"),
+    labCaloricLeftCool: testId("vestibular", "lab-caloric-left-cool"),
+    labInterpretation: testId("vestibular", "lab-interpretation"),
+    labResult: (publicId: string) =>
+      publicIdTestId("vestibular.lab-result", publicId),
   },
 } as const;
 

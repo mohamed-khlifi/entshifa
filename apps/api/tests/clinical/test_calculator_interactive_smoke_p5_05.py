@@ -164,6 +164,23 @@ def _fixtures() -> dict[str, dict[str, object]]:
             "age_under_3_years": "false",
             "high_risk_comorbidity": "false",
         },
+        "vestibular.jongkees": {
+            "right_warm_spv": "20",
+            "right_cool_spv": "10",
+            "left_warm_spv": "5",
+            "left_cool_spv": "5",
+            "threshold_pct": "25",
+        },
+        "vestibular.vhit_gains": {
+            "right_lateral_gain": "0.85",
+            "left_lateral_gain": "0.9",
+        },
+        "vestibular.vemp_asymmetry": {
+            "right_present": True,
+            "left_present": True,
+            "right_amplitude_uv": "100",
+            "left_amplitude_uv": "80",
+        },
     }
 
 

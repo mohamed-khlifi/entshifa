@@ -103,6 +103,7 @@ from ent.features.vestibular.criteria_models import (
     VestibularCriteriaSet,
     VestibularCriteriaTranslation,
 )
+from ent.features.vestibular.lab_models import VestibularLabResult
 from ent.features.vestibular.models import (
     PositionalTest,
     VestibularAssessment,
@@ -199,6 +200,7 @@ __all__ = [
     "ValueSet",
     "ValueSetMember",
     "VestibularAssessment",
+    "VestibularLabResult",
     "VestibularCriteriaItem",
     "VestibularCriteriaSet",
     "VestibularCriteriaTranslation",

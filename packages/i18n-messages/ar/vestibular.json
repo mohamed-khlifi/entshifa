@@ -221,6 +221,43 @@
       "indeterminate": "النتائج الوضعية لا تطابق نمط قناة واحد"
     }
   },
+  "lab": {
+    "actions": {
+      "add": "إضافة نتيجة مختبرية",
+      "save": "حفظ النتيجة"
+    },
+    "empty": "لا توجد نتائج مختبر دهليزي بعد.",
+    "errors": {
+      "load": "تعذّر تحميل نتائج المختبر."
+    },
+    "fields": {
+      "interpretation": "التفسير",
+      "leftCoolSpv": "سرعة باردة يسار (°/ث)",
+      "leftWarmSpv": "سرعة دافئة يسار (°/ث)",
+      "rightCoolSpv": "سرعة باردة يمين (°/ث)",
+      "rightWarmSpv": "سرعة دافئة يمين (°/ث)",
+      "testType": "نوع الاختبار"
+    },
+    "loading": "جارٍ تحميل النتائج…",
+    "metrics": {
+      "directionalPreponderance": "السيادة الاتجاهية: {value}٪",
+      "flagsTitle": "مؤشرات مشتقة",
+      "threshold": "عتبة العيادة: {value}٪",
+      "unilateralWeakness": "الضعف أحادي الجانب: {value}٪",
+      "vempAsymmetry": "عدم تماثل VEMP: {value}٪"
+    },
+    "options": {
+      "testType": {
+        "caloric": "اختبار حراري",
+        "cvemp": "cVEMP",
+        "ovemp": "oVEMP",
+        "posturography": "قياس التوازن",
+        "rotary": "كرسي دوار",
+        "vhit": "vHIT"
+      }
+    },
+    "title": "مختبر الدهليز"
+  },
   "title": "Vertigo history",
   "validation": {
     "required": "Complete the required fields before saving."

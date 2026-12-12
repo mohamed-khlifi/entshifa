@@ -6,6 +6,16 @@ from ent.core.errors.codes import ErrorCode
 from ent.core.errors.exceptions import ConflictError, NotFoundError, ValidationError
 
 
+class VestibularLabResultNotFoundError(NotFoundError):
+    code = ErrorCode.VESTIBULAR_NOT_FOUND
+
+    def __init__(self, *, public_id: str | None = None) -> None:
+        if public_id is None:
+            super().__init__(resource="vestibular_lab_result")
+            return
+        super().__init__(resource="vestibular_lab_result", publicId=public_id)
+
+
 class VestibularAssessmentNotFoundError(NotFoundError):
     code = ErrorCode.VESTIBULAR_NOT_FOUND
 

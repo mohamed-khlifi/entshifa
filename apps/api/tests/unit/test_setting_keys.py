@@ -55,6 +55,14 @@ def test_validate_abr_interaural_threshold() -> None:
     assert value["threshold_ms"] == 0.3
 
 
+def test_validate_caloric_threshold() -> None:
+    value = validate_setting_value(
+        "caloric_significance_threshold_pct",
+        {"threshold_pct": 30},
+    )
+    assert value["threshold_pct"] == 30.0
+
+
 def test_validate_polyp_scale_rejects_item_scale_name() -> None:
     with pytest.raises(ValidationError) as exc:
         validate_setting_value("polyp_scale", "lund_kennedy")

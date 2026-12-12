@@ -37,7 +37,10 @@
     "airway_ett_size": "Endotracheal tube size by age",
     "surgery_paradise_criteria": "Paradise tonsillectomy criteria",
     "surgery_tube_criteria": "Ventilation tube criteria",
-    "surgery_adenotonsillectomy_osa": "Pediatric OSA adenotonsillectomy checklist"
+    "surgery_adenotonsillectomy_osa": "Pediatric OSA adenotonsillectomy checklist",
+    "vestibular_jongkees": "Indices caloriques de Jongkees",
+    "vestibular_vhit_gains": "Gains vHIT par canal",
+    "vestibular_vemp_asymmetry": "Asymétrie d'amplitude VEMP"
   },
   "domains": {
     "audiology": "Audiology",
@@ -215,6 +218,33 @@
       "taperStartMg": "Starting daily dose",
       "taperStepMg": "Dose decrement per step",
       "weightKg": "Weight"
+    },
+    "vestibular": {
+      "leftAmplitudeUv": "Amplitude gauche",
+      "leftCoolSpv": "VPP froide gauche",
+      "leftPresent": "Réponse gauche présente",
+      "leftWarmSpv": "VPP chaude gauche",
+      "rightAmplitudeUv": "Amplitude droite",
+      "rightCoolSpv": "VPP froide droite",
+      "rightPresent": "Réponse droite présente",
+      "rightWarmSpv": "VPP chaude droite",
+      "thresholdPct": "Seuil de significativité",
+      "vhit": {
+        "left_anterior": "Gain antérieur gauche",
+        "left_lateral": "Gain latéral gauche",
+        "left_posterior": "Gain postérieur gauche",
+        "right_anterior": "Gain antérieur droit",
+        "right_lateral": "Gain latéral droit",
+        "right_posterior": "Gain postérieur droit"
+      },
+      "vhitSaccade": {
+        "left_anterior": "Saccade antérieur gauche",
+        "left_lateral": "Saccade latéral gauche",
+        "left_posterior": "Saccade postérieur gauche",
+        "right_anterior": "Saccade antérieur droit",
+        "right_lateral": "Saccade latéral droit",
+        "right_posterior": "Saccade postérieur droit"
+      }
     },
     "surgery": {
       "adenoidHypertrophy": "Adenoid hypertrophy documented",

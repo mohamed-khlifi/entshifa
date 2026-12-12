@@ -57,7 +57,7 @@ never concludes.
 
 ---
 
-## - [ ] P6-05 Vestibular laboratory results
+## - [x] P6-05 Vestibular laboratory results
 
 vHIT gains per canal, caloric with the Jongkees calculation and the clinic's
 significance threshold, cervical and ocular VEMP, posturography and rotary

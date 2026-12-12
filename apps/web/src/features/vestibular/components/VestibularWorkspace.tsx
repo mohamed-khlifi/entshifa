@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { updateVestibularAssessment } from "@/features/vestibular/api/vestibular.api";
 import { VertigoSummaryCard } from "@/features/vestibular/components/VertigoSummaryCard";
 import { CriteriaChecklistsPanel } from "@/features/vestibular/components/CriteriaChecklistsPanel";
+import { VestibularLabPanel } from "@/features/vestibular/components/VestibularLabPanel";
 import { VestibularExamPanel } from "@/features/vestibular/components/VestibularExamPanel";
 import {
   useCreateVestibularAssessment,
@@ -432,6 +433,11 @@ export function VestibularWorkspace({
           {t("state.empty")}
         </p>
       ) : null}
+
+      <VestibularLabPanel
+        patientId={patientId}
+        assessmentPublicId={preview?.publicId ?? null}
+      />
 
       <Card>
         <CardHeader>

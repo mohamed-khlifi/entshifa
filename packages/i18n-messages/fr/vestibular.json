@@ -221,6 +221,43 @@
       "indeterminate": "Les résultats positionnels ne correspondent pas à un seul profil"
     }
   },
+  "lab": {
+    "actions": {
+      "add": "Ajouter un résultat",
+      "save": "Enregistrer le résultat"
+    },
+    "empty": "Aucun résultat de laboratoire vestibulaire.",
+    "errors": {
+      "load": "Les résultats de laboratoire n'ont pas pu être chargés."
+    },
+    "fields": {
+      "interpretation": "Interprétation",
+      "leftCoolSpv": "VPP froide gauche (°/s)",
+      "leftWarmSpv": "VPP chaude gauche (°/s)",
+      "rightCoolSpv": "VPP froide droite (°/s)",
+      "rightWarmSpv": "VPP chaude droite (°/s)",
+      "testType": "Type d'épreuve"
+    },
+    "loading": "Chargement des résultats…",
+    "metrics": {
+      "directionalPreponderance": "Prépondérance directionnelle : {value} %",
+      "flagsTitle": "Indicateurs dérivés",
+      "threshold": "Seuil clinique : {value} %",
+      "unilateralWeakness": "Faiblesse unilatérale : {value} %",
+      "vempAsymmetry": "Asymétrie VEMP : {value} %"
+    },
+    "options": {
+      "testType": {
+        "caloric": "Épreuve calorique",
+        "cvemp": "cVEMP",
+        "ovemp": "oVEMP",
+        "posturography": "Posturographie",
+        "rotary": "Fauteuil rotatoire",
+        "vhit": "vHIT"
+      }
+    },
+    "title": "Laboratoire vestibulaire"
+  },
   "title": "Vertigo history",
   "validation": {
     "required": "Complete the required fields before saving."

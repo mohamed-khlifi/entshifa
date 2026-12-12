@@ -338,5 +338,11 @@ export type CriteriaChecklistRead = Schemas["CriteriaChecklistRead"];
 export type CriteriaChecklistsResponse = Schemas["CriteriaChecklistsResponse"];
 export type PageSchemaVestibularAssessmentRead =
   Schemas["PageSchema_VestibularAssessmentRead_"];
+export type VestibularLabResultRead = Schemas["VestibularLabResultRead"];
+export type VestibularLabResultCreate = Schemas["VestibularLabResultCreate"];
+export type VestibularLabResultUpdate = Schemas["VestibularLabResultUpdate"];
+export type PageSchemaVestibularLabResultRead =
+  Schemas["PageSchema_VestibularLabResultRead_"];
+export type LabMetricFlagRead = Schemas["LabMetricFlagRead"];
 export type VertigoSummaryRead = Schemas["VertigoSummaryRead"];
 export type DhiSummaryRead = Schemas["DhiSummaryRead"];

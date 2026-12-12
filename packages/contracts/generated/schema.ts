@@ -2408,6 +2408,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/patients/{patient_id}/vestibular-lab-results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Vestibular Lab Results */
+        get: operations["list_vestibular_lab_results_api_v1_patients__patient_id__vestibular_lab_results_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/permissions": {
         parameters: {
             query?: never;
@@ -3362,6 +3379,41 @@ export interface paths {
         head?: never;
         /** Update Vestibular Exam */
         patch: operations["update_vestibular_exam_api_v1_vestibular_assessments__assessment_id__exam_patch"];
+        trace?: never;
+    };
+    "/api/v1/vestibular-lab-results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create Vestibular Lab Result */
+        post: operations["create_vestibular_lab_result_api_v1_vestibular_lab_results_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/vestibular-lab-results/{result_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Vestibular Lab Result */
+        get: operations["get_vestibular_lab_result_api_v1_vestibular_lab_results__result_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Vestibular Lab Result */
+        patch: operations["update_vestibular_lab_result_api_v1_vestibular_lab_results__result_id__patch"];
         trace?: never;
     };
     "/health/live": {
@@ -6481,6 +6533,15 @@ export interface components {
             /** Rolepublicid */
             rolePublicId: string;
         };
+        /** LabMetricFlagRead */
+        LabMetricFlagRead: {
+            /** Code */
+            code: string;
+            /** Detail */
+            detail?: {
+                [key: string]: string;
+            };
+        };
         /** LabRequestInput */
         LabRequestInput: {
             /** Indication */
@@ -7912,6 +7973,12 @@ export interface components {
         PageSchema_VestibularAssessmentRead_: {
             /** Items */
             items: components["schemas"]["VestibularAssessmentRead"][];
+            page: components["schemas"]["PageMeta"];
+        };
+        /** PageSchema[VestibularLabResultRead] */
+        PageSchema_VestibularLabResultRead_: {
+            /** Items */
+            items: components["schemas"]["VestibularLabResultRead"][];
             page: components["schemas"]["PageMeta"];
         };
         /** PageSchema[WaitingRoomEntryRead] */
@@ -10762,6 +10829,115 @@ export interface components {
             unterberger?: string | null;
             /** Version */
             version: number;
+        };
+        /** VestibularLabResultCreate */
+        VestibularLabResultCreate: {
+            /** Audiogrampublicid */
+            audiogramPublicId?: string | null;
+            /** Encounterpublicid */
+            encounterPublicId?: string | null;
+            /** Imagingattachmentpublicid */
+            imagingAttachmentPublicId?: string | null;
+            /** Interpretation */
+            interpretation?: string | null;
+            /** Interpretationlocale */
+            interpretationLocale?: string | null;
+            /**
+             * Linklatestaudiogram
+             * @default true
+             */
+            linkLatestAudiogram: boolean;
+            /** Patientpublicid */
+            patientPublicId: string;
+            /** Payload */
+            payload: {
+                [key: string]: unknown;
+            };
+            /** Performedat */
+            performedAt?: string | null;
+            /** Performedbypublicid */
+            performedByPublicId?: string | null;
+            /**
+             * Testtype
+             * @enum {string}
+             */
+            testType: "vhit" | "caloric" | "cvemp" | "ovemp" | "posturography" | "rotary";
+            /** Vestibularassessmentpublicid */
+            vestibularAssessmentPublicId?: string | null;
+        };
+        /** VestibularLabResultRead */
+        VestibularLabResultRead: {
+            /** Audiogrampublicid */
+            audiogramPublicId: string | null;
+            /** Directionalpreponderancepct */
+            directionalPreponderancePct: string | null;
+            /** Encounterpublicid */
+            encounterPublicId: string | null;
+            /** Engineversion */
+            engineVersion: string | null;
+            /** Imagingattachmentpublicid */
+            imagingAttachmentPublicId: string | null;
+            /** Interpretation */
+            interpretation: string | null;
+            /** Interpretationlocale */
+            interpretationLocale: string | null;
+            /** Metricsflags */
+            metricsFlags: components["schemas"]["LabMetricFlagRead"][];
+            /** Patientpublicid */
+            patientPublicId: string;
+            /** Payload */
+            payload: {
+                [key: string]: unknown;
+            };
+            /**
+             * Performedat
+             * Format: date-time
+             */
+            performedAt: string;
+            /** Performedbypublicid */
+            performedByPublicId: string;
+            /** Publicid */
+            publicId: string;
+            /** Significancethresholdpct */
+            significanceThresholdPct: string | null;
+            /**
+             * Testtype
+             * @enum {string}
+             */
+            testType: "vhit" | "caloric" | "cvemp" | "ovemp" | "posturography" | "rotary";
+            /** Unilateralweaknesspct */
+            unilateralWeaknessPct: string | null;
+            /** Vempasymmetryratiopct */
+            vempAsymmetryRatioPct: string | null;
+            /** Version */
+            version: number;
+            /** Vestibularassessmentpublicid */
+            vestibularAssessmentPublicId: string | null;
+        };
+        /** VestibularLabResultUpdate */
+        VestibularLabResultUpdate: {
+            /** Audiogrampublicid */
+            audiogramPublicId?: string | null;
+            /** Encounterpublicid */
+            encounterPublicId?: string | null;
+            /** Imagingattachmentpublicid */
+            imagingAttachmentPublicId?: string | null;
+            /** Interpretation */
+            interpretation?: string | null;
+            /** Interpretationlocale */
+            interpretationLocale?: string | null;
+            /** Payload */
+            payload?: {
+                [key: string]: unknown;
+            } | Record<string, never> | null;
+            /** Performedat */
+            performedAt?: string | null;
+            /** Performedbypublicid */
+            performedByPublicId?: string | null;
+            /** Version */
+            version: number;
+            /** Vestibularassessmentpublicid */
+            vestibularAssessmentPublicId?: string | null;
         };
         /** VocalFoldLesionRead */
         VocalFoldLesionRead: {
@@ -17161,6 +17337,44 @@ export interface operations {
             };
         };
     };
+    list_vestibular_lab_results_api_v1_patients__patient_id__vestibular_lab_results_get: {
+        parameters: {
+            query?: {
+                encounter_id?: string | null;
+                test_type?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: {
+                "X-Clinic-Id"?: string | null;
+            };
+            path: {
+                patient_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageSchema_VestibularLabResultRead_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     list_permissions_api_v1_permissions_get: {
         parameters: {
             query?: never;
@@ -19823,6 +20037,112 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["VestibularAssessmentRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_vestibular_lab_result_api_v1_vestibular_lab_results_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Clinic-Id"?: string | null;
+                "Idempotency-Key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VestibularLabResultCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VestibularLabResultRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_vestibular_lab_result_api_v1_vestibular_lab_results__result_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Clinic-Id"?: string | null;
+            };
+            path: {
+                result_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VestibularLabResultRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    update_vestibular_lab_result_api_v1_vestibular_lab_results__result_id__patch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Clinic-Id"?: string | null;
+            };
+            path: {
+                result_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VestibularLabResultUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VestibularLabResultRead"];
                 };
             };
             /** @description Validation Error */

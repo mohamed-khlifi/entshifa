@@ -25,6 +25,7 @@ class ClinicalSettingKey(StrEnum):
     FOLLOW_UP_DEFAULTS = "follow_up_defaults"
     SHIFT_RULE = "shift_rule"
     ABR_INTERAURAL_V_THRESHOLD_MS = "abr_interaural_v_threshold_ms"
+    CALORIC_SIGNIFICANCE_THRESHOLD_PCT = "caloric_significance_threshold_pct"
 
 
 # VERIFY: labels match feature-spec §8.5 PTA formula options.
@@ -52,6 +53,10 @@ class ShiftRuleValue(BaseModel):
 
 class AbrInterauralThresholdValue(BaseModel):
     threshold_ms: Decimal = Field(ge=Decimal("0.05"), le=Decimal("2.00"))
+
+
+class CaloricThresholdValue(BaseModel):
+    threshold_pct: Decimal = Field(ge=Decimal("5"), le=Decimal("50"))
 
 
 class OtologyFollowUpValue(BaseModel):
@@ -125,6 +130,16 @@ def validate_setting_value(key: str, value: Any) -> Any:
         except PydanticValidationError as exc:
             raise ValidationError(
                 reason="invalid_abr_interaural_threshold",
+                key=key,
+            ) from exc
+
+    if clinical_key is ClinicalSettingKey.CALORIC_SIGNIFICANCE_THRESHOLD_PCT:
+        try:
+            caloric_validated = CaloricThresholdValue.model_validate(value)
+            return {"threshold_pct": float(caloric_validated.threshold_pct)}
+        except PydanticValidationError as exc:
+            raise ValidationError(
+                reason="invalid_caloric_threshold",
                 key=key,
             ) from exc
 

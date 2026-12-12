@@ -37,7 +37,10 @@
     "airway_ett_size": "Endotracheal tube size by age",
     "surgery_paradise_criteria": "Paradise tonsillectomy criteria",
     "surgery_tube_criteria": "Ventilation tube criteria",
-    "surgery_adenotonsillectomy_osa": "Pediatric OSA adenotonsillectomy checklist"
+    "surgery_adenotonsillectomy_osa": "Pediatric OSA adenotonsillectomy checklist",
+    "vestibular_jongkees": "مؤشرات جونكيز الحرارية",
+    "vestibular_vhit_gains": "مكاسب vHIT حسب القناة",
+    "vestibular_vemp_asymmetry": "عدم تماثل سعة VEMP"
   },
   "domains": {
     "audiology": "Audiology",
@@ -215,6 +218,33 @@
       "taperStartMg": "Starting daily dose",
       "taperStepMg": "Dose decrement per step",
       "weightKg": "Weight"
+    },
+    "vestibular": {
+      "leftAmplitudeUv": "السعة اليسرى",
+      "leftCoolSpv": "سرعة باردة يسار",
+      "leftPresent": "استجابة يسار موجودة",
+      "leftWarmSpv": "سرعة دافئة يسار",
+      "rightAmplitudeUv": "السعة اليمنى",
+      "rightCoolSpv": "سرعة باردة يمين",
+      "rightPresent": "استجابة يمين موجودة",
+      "rightWarmSpv": "سرعة دافئة يمين",
+      "thresholdPct": "عتبة الدلالة",
+      "vhit": {
+        "left_anterior": "مكسب أمامي أيسر",
+        "left_lateral": "مكسب جانبي أيسر",
+        "left_posterior": "مكسب خلفي أيسر",
+        "right_anterior": "مكسب أمامي أيمن",
+        "right_lateral": "مكسب جانبي أيمن",
+        "right_posterior": "مكسب خلفي أيمن"
+      },
+      "vhitSaccade": {
+        "left_anterior": "حركة سريعة أمامية يسار",
+        "left_lateral": "حركة سريعة جانبية يسار",
+        "left_posterior": "حركة سريعة خلفية يسار",
+        "right_anterior": "حركة سريعة أمامية يمين",
+        "right_lateral": "حركة سريعة جانبية يمين",
+        "right_posterior": "حركة سريعة خلفية يمين"
+      }
     },
     "surgery": {
       "adenoidHypertrophy": "Adenoid hypertrophy documented",

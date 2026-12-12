@@ -228,6 +228,27 @@ from ent.engines.surgery.tube_criteria import FORMULA as TUBE_FORMULA
 from ent.engines.surgery.tube_criteria import REFERENCE as TUBE_REFERENCE
 from ent.engines.surgery.tube_criteria import VERSION as TUBE_VERSION
 from ent.engines.surgery.tube_criteria import TubeCriteriaInput, tube_criteria_checklist
+from ent.engines.vestibular.jongkees import CODE as JONGKEES_CODE
+from ent.engines.vestibular.jongkees import FORMULA as JONGKEES_FORMULA
+from ent.engines.vestibular.jongkees import REFERENCE as JONGKEES_REFERENCE
+from ent.engines.vestibular.jongkees import VERSION as JONGKEES_VERSION
+from ent.engines.vestibular.jongkees import JongkeesInput, jongkees_checklist
+from ent.engines.vestibular.lab_metrics import VEMP_CODE as VEMP_ASYM_CODE
+from ent.engines.vestibular.lab_metrics import VEMP_FORMULA as VEMP_ASYM_FORMULA
+from ent.engines.vestibular.lab_metrics import VEMP_REFERENCE as VEMP_ASYM_REFERENCE
+from ent.engines.vestibular.lab_metrics import VERSION as VEMP_ASYM_VERSION
+from ent.engines.vestibular.lab_metrics import VERSION as VHIT_METRICS_VERSION
+from ent.engines.vestibular.lab_metrics import (
+    VHIT_CANAL_CODES,
+    VHIT_CODE,
+    VHIT_FORMULA,
+    VHIT_REFERENCE,
+    VempAsymmetryInput,
+    VempSideInput,
+    VhitCanalInput,
+    evaluate_vemp_asymmetry,
+    evaluate_vhit_gains,
+)
 
 InputKind = Literal["integer", "decimal", "select", "boolean", "date"]
 Runner = Callable[[Mapping[str, Any]], CalculationResult]
@@ -849,6 +870,80 @@ def _run_adenotonsillectomy(raw: Mapping[str, Any]) -> CalculationResult:
         high_risk_comorbidity=require_bool(raw, "high_risk_comorbidity"),
     )
     return adenotonsillectomy_checklist(data)
+
+
+def _run_jongkees(raw: Mapping[str, Any]) -> CalculationResult:
+    threshold = optional_decimal(raw, "threshold_pct") or Decimal("25")
+    data = JongkeesInput(
+        right_warm=require_decimal(raw, "right_warm_spv"),
+        right_cool=require_decimal(raw, "right_cool_spv"),
+        left_warm=require_decimal(raw, "left_warm_spv"),
+        left_cool=require_decimal(raw, "left_cool_spv"),
+        threshold_pct=threshold,
+    )
+    return jongkees_checklist(data)
+
+
+def _run_vhit_gains(raw: Mapping[str, Any]) -> CalculationResult:
+    canals: list[VhitCanalInput] = []
+    for canal in VHIT_CANAL_CODES:
+        gain_key = f"{canal}_gain"
+        if gain_key not in raw:
+            continue
+        saccade_key = f"{canal}_saccade"
+        saccade = optional_str(raw, saccade_key)
+        saccade_present: bool | None
+        if saccade is None:
+            saccade_present = None
+        else:
+            saccade_present = saccade.lower() in {"1", "true", "yes"}
+        canals.append(
+            VhitCanalInput(
+                canal=canal,
+                gain=require_decimal(raw, gain_key),
+                saccade_present=saccade_present,
+            ),
+        )
+    return evaluate_vhit_gains(tuple(canals))
+
+
+def _run_vemp_asymmetry(raw: Mapping[str, Any]) -> CalculationResult:
+    right_present = require_bool(raw, "right_present")
+    left_present = require_bool(raw, "left_present")
+    return evaluate_vemp_asymmetry(
+        VempAsymmetryInput(
+            right=VempSideInput(
+                present=right_present,
+                amplitude_uv=optional_decimal(raw, "right_amplitude_uv"),
+            ),
+            left=VempSideInput(
+                present=left_present,
+                amplitude_uv=optional_decimal(raw, "left_amplitude_uv"),
+            ),
+        ),
+    )
+
+
+def _vhit_gain_fields() -> tuple[CalculatorInputField, ...]:
+    fields: list[CalculatorInputField] = []
+    for canal in VHIT_CANAL_CODES:
+        fields.append(
+            _decimal_field(
+                f"{canal}_gain",
+                label_key=f"calculators.fields.vestibular.vhit.{canal}",
+                minimum="0",
+                maximum="2",
+                required=False,
+            ),
+        )
+        fields.append(
+            _bool_field(
+                f"{canal}_saccade",
+                label_key=f"calculators.fields.vestibular.vhitSaccade.{canal}",
+                required=False,
+            ),
+        )
+    return tuple(fields)
 
 
 def _spec(
@@ -1824,6 +1919,98 @@ def _catalog_entries() -> list[tuple[CalculatorSpec, Runner | None]]:
             runner=_run_adenotonsillectomy,
         ),
         _spec(
+            code=JONGKEES_CODE,
+            version=JONGKEES_VERSION,
+            reference=JONGKEES_REFERENCE,
+            unit="%",
+            formula=JONGKEES_FORMULA,
+            inputs=(
+                _decimal_field(
+                    "right_warm_spv",
+                    label_key="calculators.fields.vestibular.rightWarmSpv",
+                    minimum="0",
+                    maximum="200",
+                    unit="°/s",
+                ),
+                _decimal_field(
+                    "right_cool_spv",
+                    label_key="calculators.fields.vestibular.rightCoolSpv",
+                    minimum="0",
+                    maximum="200",
+                    unit="°/s",
+                ),
+                _decimal_field(
+                    "left_warm_spv",
+                    label_key="calculators.fields.vestibular.leftWarmSpv",
+                    minimum="0",
+                    maximum="200",
+                    unit="°/s",
+                ),
+                _decimal_field(
+                    "left_cool_spv",
+                    label_key="calculators.fields.vestibular.leftCoolSpv",
+                    minimum="0",
+                    maximum="200",
+                    unit="°/s",
+                ),
+                _decimal_field(
+                    "threshold_pct",
+                    label_key="calculators.fields.vestibular.thresholdPct",
+                    minimum="5",
+                    maximum="50",
+                    unit="%",
+                    required=False,
+                ),
+            ),
+            interactive=True,
+            runner=_run_jongkees,
+        ),
+        _spec(
+            code=VHIT_CODE,
+            version=VHIT_METRICS_VERSION,
+            reference=VHIT_REFERENCE,
+            unit=None,
+            formula=VHIT_FORMULA,
+            inputs=_vhit_gain_fields(),
+            interactive=True,
+            runner=_run_vhit_gains,
+        ),
+        _spec(
+            code=VEMP_ASYM_CODE,
+            version=VEMP_ASYM_VERSION,
+            reference=VEMP_ASYM_REFERENCE,
+            unit="%",
+            formula=VEMP_ASYM_FORMULA,
+            inputs=(
+                _bool_field(
+                    "right_present",
+                    label_key="calculators.fields.vestibular.rightPresent",
+                ),
+                _bool_field(
+                    "left_present",
+                    label_key="calculators.fields.vestibular.leftPresent",
+                ),
+                _decimal_field(
+                    "right_amplitude_uv",
+                    label_key="calculators.fields.vestibular.rightAmplitudeUv",
+                    minimum="0",
+                    maximum="500",
+                    required=False,
+                    unit="µV",
+                ),
+                _decimal_field(
+                    "left_amplitude_uv",
+                    label_key="calculators.fields.vestibular.leftAmplitudeUv",
+                    minimum="0",
+                    maximum="500",
+                    required=False,
+                    unit="µV",
+                ),
+            ),
+            interactive=True,
+            runner=_run_vemp_asymmetry,
+        ),
+        _spec(
             code=SCORING_SUM_CODE,
             version=SCORING_SUM_VERSION,
             reference=SCORING_SUM_REFERENCE,
@@ -1874,6 +2061,7 @@ def evaluate_calculator(code: str, raw_inputs: Mapping[str, Any]) -> Calculation
         from ent.engines.laryngoscopy.errors import ScoreInputError as LScoreInputError
         from ent.engines.prescriptions.errors import EngineInputError
         from ent.engines.surgery.errors import SurgeryChecklistInputError
+        from ent.engines.vestibular.errors import VestibularInputError
 
         if isinstance(exc, (ScoreInputError, LScoreInputError)):
             raise CalculatorInputError(
@@ -1893,6 +2081,7 @@ def evaluate_calculator(code: str, raw_inputs: Mapping[str, Any]) -> Calculation
                 GeneralCalculatorInputError,
                 AirwayInputError,
                 SurgeryChecklistInputError,
+                VestibularInputError,
             ),
         ):
             raise CalculatorInputError(

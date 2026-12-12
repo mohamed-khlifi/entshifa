@@ -12,6 +12,7 @@ from ent.features.vestibular.dependencies import (
     get_content_locale,
     get_vestibular_service,
 )
+from ent.features.vestibular.lab_router import router as vestibular_lab_router
 from ent.features.vestibular.schemas.exam import (
     CanalPatternConfirm,
     VestibularExamUpdate,
@@ -27,6 +28,7 @@ from ent.features.vestibular.schemas.responses import (
 from ent.features.vestibular.service import VestibularService
 
 router = APIRouter(tags=["vestibular"])
+router.include_router(vestibular_lab_router)
 
 
 def _page(limit: int, offset: int) -> PaginationParams:

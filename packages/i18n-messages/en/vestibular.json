@@ -221,6 +221,43 @@
       "indeterminate": "Positional findings do not match a single canal pattern"
     }
   },
+  "lab": {
+    "actions": {
+      "add": "Add lab result",
+      "save": "Save lab result"
+    },
+    "empty": "No vestibular lab results recorded yet.",
+    "errors": {
+      "load": "Lab results could not be loaded."
+    },
+    "fields": {
+      "interpretation": "Interpretation",
+      "leftCoolSpv": "Left cool SPV (°/s)",
+      "leftWarmSpv": "Left warm SPV (°/s)",
+      "rightCoolSpv": "Right cool SPV (°/s)",
+      "rightWarmSpv": "Right warm SPV (°/s)",
+      "testType": "Test type"
+    },
+    "loading": "Loading lab results…",
+    "metrics": {
+      "directionalPreponderance": "Directional preponderance: {value}%",
+      "flagsTitle": "Derived flags",
+      "threshold": "Clinic significance threshold: {value}%",
+      "unilateralWeakness": "Unilateral weakness: {value}%",
+      "vempAsymmetry": "VEMP asymmetry: {value}%"
+    },
+    "options": {
+      "testType": {
+        "caloric": "Caloric test",
+        "cvemp": "Cervical VEMP",
+        "ovemp": "Ocular VEMP",
+        "posturography": "Posturography",
+        "rotary": "Rotary chair",
+        "vhit": "Video HIT (vHIT)"
+      }
+    },
+    "title": "Vestibular laboratory"
+  },
   "title": "Vertigo history",
   "validation": {
     "required": "Complete the required fields before saving."

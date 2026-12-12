@@ -52,6 +52,7 @@ TENANT_PATH_PARAMS = frozenset(
         "instrument_id",
         "response_id",
         "assessment_id",
+        "result_id",
     }
 )
 
